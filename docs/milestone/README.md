@@ -46,13 +46,13 @@ M001 설계 중 `avocet 0.1.0`(Windows 11, 2026-12-14)으로 API 사용 패턴�
 
 | 상태 | ID | 필요한 지원 | `0.1.0` 동작 | 우회 방법 | 차단 대상 |
 | :---: | :--- | :--- | :--- | :--- | :--- |
-| [x] | P1 | 기대 타입으로부터 제네릭 인자 추론 | `let n: ui.Node<Msg> = ui.text("x")`, `return ui.column([...])`가 `E4001 expected 'Node<Msg>', found 'Node<M>'` | 호출마다 `<Msg>`를 명시 (README의 표기 규칙) | 없음 |
+| [x] | P1 | 기대 타입으로부터 제네릭 인자 추론 | `let n: ui.Node<Msg> = ui.text("x")`, `return ui.column([...])`가 `E4001 expected 'Node<Msg>', found 'Node<M>'` | 호출마다 `<Msg>`를 명시 ([API 규약](../api/conventions.md)) | 없음 |
 | [x] | P2 | 열거형·구조체 인자를 받는 함수 값의 간접 호출 | `fn apply(s: i64, m: Msg, f: fn(i64, Msg) -> i64) -> i64 { return f(s, m) }`이 `indirect closure calls are not yet supported in Cranelift JIT`로 빌드 실패. `fn(i64) -> i64`, `fn(i64, i64) -> i64`는 동작 | 없음 | M004 (`gui.run`, 값 변환 이벤트) |
 | [x] | P3 | 제네릭 구조체 필드에 저장한 함수 값 호출 | `App<S, M> { update: update }`의 필드를 호출하면 `E4017 unresolved cross-module call 'value.__closure$...'` | 없음 | M004 (`gui.App`) |
 | [x] | P4 | 다른 모듈 제네릭 함수의 기본 인자 | `ui.button<Msg>("+", Msg.Inc)`처럼 앞선 인자가 `M`을 받는 함수의 기본 인자 `props`를 생략하면 `E4003`. 같은 모듈 호출과 `ui.text<Msg>("x")`는 동작 | props를 명시적으로 전달 | M004 (README 예제) |
 | [x] | P5 | 구조체 필드 기본값으로 리스트 리터럴 | `children: [Node<M>] = []`이 JIT에서 `unsupported expression in contract clause: ListLit([])` | 리스트는 위치 인자로 받고 props 필드 기본값에 쓰지 않음 | 없음 (M001 설계에 반영) |
 | [x] | P6 | 매니페스트에서 네이티브 라이브러리 링크 지정 | `-l`, `-L` CLI 플래그로만 지정 가능 | 빌드 스크립트에서 플래그 전달 | M002 (의존 패키지로 사용할 때) |
-| [x] | P7 | C FFI의 리스트 전달, 값으로 전달하는 구조체, 보관되는 콜백 | 명세상 미지원 | C 계층이 스칼라 인자 함수와 이벤트 큐를 제공 | 없음 (README 아키텍처에 반영) |
+| [x] | P7 | C FFI의 리스트 전달, 값으로 전달하는 구조체, 보관되는 콜백 | 명세상 미지원 | C 계층이 스칼라 인자 함수와 이벤트 큐를 제공 | 없음 ([아키텍처](../design/architecture.md)에 반영) |
 
 P1·P4·P5는 우회 방법이 공개 API를 바꾸지 않습니다. Avocet이 지원을 추가하면 사용자 코드에서 `<Msg>`나 props 인자를 생략할 수 있게 될 뿐입니다.
 

@@ -10,7 +10,7 @@
 | [ ] | Linux | 앱 실행 루프: `gui.run`, 메시지 처리, `Cmd` 실행, 변경이 없으면 다시 그리지 않음 | `lib.avo`, `cmd.avo` | README 예제가 동작 |
 | [ ] | 공통 | 트리 비교: `key`와 위치 기반 비교, 바뀐 하위 트리만 레이아웃·그리기 | `ui.avo` | 노드 1,000개 중 1개 변경 시 해당 경로만 다시 계산함을 테스트로 확인 |
 | [x] | 공통 | 레이아웃 엔진: row, column, stack, grid, wrap, scroll | `ui.avo`, `layout.avo` | 배치 결과 좌표의 인라인 테스트 |
-| [ ] | 공통 | 기본 위젯: 기본·입력·상태 표시·배치 그룹 ([위젯 목록](../../README.md#모듈-구성)) | `ui.avo` | 위젯마다 `gui.testing` 테스트 |
+| [ ] | 공통 | 기본 위젯: 기본·입력·상태 표시·배치 그룹 ([위젯 목록](../api/modules.md#위젯-목록)) | `ui.avo` | 위젯마다 `gui.testing` 테스트 |
 | [x] | Windows | 테마: 밝게·어둡게·OS 설정 따르기, 디자인 토큰 | `style.avo`, `native/` | OS 테마 변경 시 화면 갱신 |
 | [ ] | Linux | 테마: 밝게·어둡게·OS 설정 따르기, 디자인 토큰 | `style.avo`, `native/` | OS 테마 변경 시 화면 갱신 |
 | [ ] | Linux | `gui.testing` 구현: 창 없이 마운트·입력·렌더링 | `testing.avo` | CI(화면 없는 Linux)에서 UI 테스트 실행 |

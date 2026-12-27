@@ -8,7 +8,7 @@
 | :--- | :--- | :--- |
 | 남은 `extern` 선언 구현 (`src/`) | **완료 (`pub extern fn` 0개)** — `cmd.avo`(5), `ui.avo`(14), `lib.avo`(2), `testing.avo`(8) 총 29개 선언 전체 구현 | `grep -rn "pub extern fn" src/` (0건), `avocet check` (0 errors), `avocet test` (17/17) |
 | 패키지 버전 유지 | **`0.0.1` 유지** (`Avocet.toml` 및 `gui.version() == "0.0.1"`) | `examples/m009 --smoke` |
-| M001 7종 설계 예제 및 튜토리얼 | `tools/check-design.mjs`를 실제 `gui` 패키지 대상으로 업그레이드(7/7 타입 검증 통과, `game_loop.avo` 네이티브 빌드 통과). 실행 가능한 7종 워크플로우 검증 예제 [`examples/m009`](../../examples/m009/) 및 [`docs/tutorial.md`](../tutorial.md) 작성 | `node tools/check-design.mjs`, `avocet run examples/m009 -- --smoke` |
+| M001 7종 설계 예제 및 튜토리얼 | `tools/check-design.mjs`를 실제 `gui` 패키지 대상으로 업그레이드(7/7 타입 검증 통과, `game_loop.avo` 네이티브 빌드 통과). 실행 가능한 7종 워크플로우 검증 예제 [`examples/m009`](../../examples/m009/) 및 [`docs/manual/tutorial.md`](../manual/tutorial.md) 작성 | `node tools/check-design.mjs`, `avocet run examples/m009 -- --smoke` |
 | 성능·메모리 회귀 벤치마크 및 CI 통합 | [`tools/run-benchmarks.mjs`](../../tools/run-benchmarks.mjs) 추가 및 [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml)에 M005~M009 스모크·벤치마크·`extern` 0개 검사 연동 | `node tools/run-benchmarks.mjs` |
 | API 스냅숏 비교 (`api/gui.api`) | **기존 선언 변경 0건** (1189개 기준선 일치) | `node tools/api-snapshot.mjs --check` |
 

@@ -58,17 +58,17 @@ gui.run(app)
 
 ## 3. 7가지 핵심 예제 가이드
 
-M001에서 정의한 7개 설계 예제는 [`examples/design/`](../examples/design/)에 있으며, 실제 실행 가능한 통합 검증 스위트는 [`examples/m009/`](../examples/m009/)에 있습니다.
+M001에서 정의한 7개 설계 예제는 [`examples/design/`](../../examples/design/)에 있으며, 실제 실행 가능한 통합 검증 스위트는 [`examples/m009/`](../../examples/m009/)에 있습니다.
 
 | 예제 | 파일 | 다루는 핵심 기능 |
 | :--- | :--- | :--- |
-| 카운터 | [`counter.avo`](../examples/design/counter.avo) | `ui.column`, `ui.row`, `ui.text`, `ui.button`, 상태 갱신 |
-| 할 일 목록 | [`todo.avo`](../examples/design/todo.avo) | `ui.text_input` / `ui.editor_field`, `ui.list` / `ui.virtual_list` |
-| 설정 화면 | [`settings.avo`](../examples/design/settings.avo) | `ui.switch`, `ui.slider`, `ui.select`, `cmd.set_theme_mode`, `ui.animate` |
-| 파일 뷰어 | [`file_viewer.avo`](../examples/design/file_viewer.avo) | `ui.split`, `ui.scroll`, `ui.drop_target` / `ui.drop_zone`, `ui.keymap`, `cmd.open_files` |
-| 대시보드 표 | [`dashboard.avo`](../examples/design/dashboard.avo) | `ui.table` / `ui.virtual_table` (고정 헤더, 정렬, 10만 행 가상화 스크롤) |
-| 그림판 | [`paint.avo`](../examples/design/paint.avo) | `ui.canvas` / `ui.canvas_view`, 로컬 포인터 이벤트와 `gfx.Scene` 드로잉 |
-| 저수준 게임 루프 | [`game_loop.avo`](../examples/design/game_loop.avo) | `window.open`, `event.wait`, `gfx.scene`, `gfx.present` 직접 제어 |
+| 카운터 | [`counter.avo`](../../examples/design/counter.avo) | `ui.column`, `ui.row`, `ui.text`, `ui.button`, 상태 갱신 |
+| 할 일 목록 | [`todo.avo`](../../examples/design/todo.avo) | `ui.text_input` / `ui.editor_field`, `ui.list` / `ui.virtual_list` |
+| 설정 화면 | [`settings.avo`](../../examples/design/settings.avo) | `ui.switch`, `ui.slider`, `ui.select`, `cmd.set_theme_mode`, `ui.animate` |
+| 파일 뷰어 | [`file_viewer.avo`](../../examples/design/file_viewer.avo) | `ui.split`, `ui.scroll`, `ui.drop_target` / `ui.drop_zone`, `ui.keymap`, `cmd.open_files` |
+| 대시보드 표 | [`dashboard.avo`](../../examples/design/dashboard.avo) | `ui.table` / `ui.virtual_table` (고정 헤더, 정렬, 10만 행 가상화 스크롤) |
+| 그림판 | [`paint.avo`](../../examples/design/paint.avo) | `ui.canvas` / `ui.canvas_view`, 로컬 포인터 이벤트와 `gfx.Scene` 드로잉 |
+| 저수준 게임 루프 | [`game_loop.avo`](../../examples/design/game_loop.avo) | `window.open`, `event.wait`, `gfx.scene`, `gfx.present` 직접 제어 |
 
 직접 실행해 보려면 저장소 루트에서 다음 명령을 실행합니다.
 
