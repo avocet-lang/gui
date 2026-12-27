@@ -64,8 +64,7 @@ pub fn decode(bytes: [u8], options: DecodeOptions = DecodeOptions {}) -> Result<
     let mut decoded_width: i64 = 0
     let mut decoded_height: i64 = 0
     let info_rc = ffi {
-        native.ag_image_dimensions(bytes, i64(bytes.len), format, requested_width, requested_height,
-            ffi.addr_of(decoded_width), ffi.addr_of(decoded_height))
+        native.ag_image_dimensions(bytes, i64(bytes.len), format, requested_width, requested_height, ffi.addr_of(decoded_width), ffi.addr_of(decoded_height))
     }
     if info_rc < 0 {
         return Err(native_status.failure(info_rc, "decode image"))
@@ -81,8 +80,7 @@ pub fn decode(bytes: [u8], options: DecodeOptions = DecodeOptions {}) -> Result<
         index += 1
     }
     let rc = ffi {
-        native.ag_image_decode_rgba(bytes, i64(bytes.len), format, decoded_width, decoded_height,
-            pixels, pixel_count)
+        native.ag_image_decode_rgba(bytes, i64(bytes.len), format, decoded_width, decoded_height, pixels, pixel_count)
     }
     if rc < 0 {
         return Err(native_status.failure(rc, "decode image"))
