@@ -81,6 +81,16 @@ avocet run examples/m002/solid_resize
 
 다른 예제와 기능별 설명은 [예제 안내](docs/manual/examples.md)에 있습니다.
 
+## 푸시 전 검사
+
+원격 CI의 실패를 미리 찾으려면 [개발 환경을 설정한 뒤](docs/manual/setup.md) 푸시하기 전에 저장소 루트에서 로컬 CI를 실행합니다.
+
+```sh
+node tools/ci.mjs
+```
+
+원격 CI와 같은 검사를 현재 OS에서 실행하고, 실패가 있어도 끝까지 진행해 결과를 모아 보여 줍니다. 다른 OS의 문제나 CI 서버에만 없는 패키지는 찾지 못합니다. [개발 검사](docs/manual/development-checks.md)
+
 ## 지원 플랫폼
 
 | OS | 최소 버전 | 창·입력 | 렌더링 | 텍스트 |

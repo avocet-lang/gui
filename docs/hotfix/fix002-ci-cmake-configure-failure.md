@@ -39,10 +39,7 @@ Linux:   Package 'xrandr', required by 'virtual:world', not found
 - Linux: 설치 목록을 [개발 환경 설정](../manual/setup.md)의 패키지 목록과 맞춘다.
 - Windows: vcpkg로 `freetype`, `harfbuzz`(`x64-windows-static`)를 설치하고, `tools/build-m002.mjs`를 실행하기 전에 툴체인을 지정해 CMake를 구성한다.
 
-이 문제를 고치면 뒤 단계의 문제가 드러날 수 있다.
-
-- [FIX003](fix003-format-check-failure.md)의 포맷 검사 실패
-- CI가 고정한 Avocet은 `0.1.1` 개발 버전이지만 `Avocet.lock`은 형식 버전 2로 바뀌었다. 이 버전이 새 형식을 읽는지는 미확인이다.
+CI가 고정한 Avocet은 `0.1.1` 개발 버전에서 `0.1.6` 개발 버전(`0553c14`)으로 바꿨다. 이 문제를 고친 뒤 CI에서 이 버전의 빌드와 이후 검사가 통과하는지 확인해야 한다.
 
 ## 완료 확인
 

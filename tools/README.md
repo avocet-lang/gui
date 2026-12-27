@@ -2,6 +2,17 @@
 
 아래 명령은 저장소 루트에서 실행합니다. Node.js 24를 사용하며 Avocet은 `PATH`에서 찾습니다. 특정 Avocet 실행 파일을 사용하려면 `AVOCET` 환경 변수에 경로를 지정합니다.
 
+## `ci.mjs`
+
+원격 CI와 같은 검사를 현재 OS에서 실행하고 항목별 결과를 표시합니다. 푸시하기 전에 사용합니다. [로컬 CI 안내](../docs/manual/development-checks.md#로컬-ci)
+
+```sh
+node tools/ci.mjs
+node tools/ci.mjs --checks
+```
+
+두 번째 명령은 네이티브 빌드와 창 스모크 테스트를 생략하며, 원격 CI가 사용합니다.
+
 ## `api-snapshot.mjs`
 
 공개 API의 시그니처를 정렬해 `api/gui.api`와 비교합니다. `avocet doc`이 생성한 `llms.txt`에서 공개 선언을 읽고, 내장 MCP의 API 인덱스와 소스 파일을 사용해 열거형 변형과 구현된 함수의 매개변수 기본값을 보완합니다. 문서 생성 결과는 `target/api-doc-*/`에 저장합니다. [API 기준 파일](../api/gui.api)
@@ -35,7 +46,7 @@ node tools/check-readme.mjs
 
 ## `check-design.mjs`
 
-`examples/design/`의 각 예제를 별도 소비자 패키지로 만들고 `avocet doc`으로 공개 API 사용 형태를 타입 검사합니다. 공개 `extern` 선언에 즉시 종료 본문을 붙이는 임시 라이브러리 사본을 공유합니다. 작업 파일과 문서 출력은 `target/api-design-*/`에 저장합니다.
+`examples/design/`의 각 예제를 별도 소비자 패키지로 만들고 `avocet doc`으로 타입 검사한 뒤 네이티브 실행 파일을 빌드합니다. 먼저 현재 OS용 네이티브 라이브러리를 빌드해야 합니다. 작업 파일과 문서 출력은 `target/api-design-*/`에 저장합니다.
 
 ```sh
 node tools/check-design.mjs

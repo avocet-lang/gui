@@ -28,7 +28,7 @@
 ## 영향 범위
 
 - 영향: `cmd.perform`으로 파일 읽기나 네트워크 작업을 하는 앱. [API 규약](../api/conventions.md)의 스레드 설명과도 다르다.
-- 우회 방법: 작업을 짧게 나눠 `cmd.next_frame`으로 이어서 실행한다. 대화상자는 `cmd.request_open_files`, `cmd.request_save_file`, `cmd.request_show_message`를 사용한다.
+- 우회 방법: 작업을 짧게 나눠 `cmd.next_frame`으로 이어서 실행한다. 이벤트 루프를 직접 작성한 앱은 대화상자에 `cmd.request_open_files`, `cmd.request_save_file`, `cmd.request_show_message`를 사용하고 `gui.run_pending_dialogs`를 호출한다. `gui.run` 앱에서는 이 방법이 동작하지 않는다([FIX011](fix011-dialog-requests-ignored-in-gui-run.md)).
 
 ## 수정 방안
 

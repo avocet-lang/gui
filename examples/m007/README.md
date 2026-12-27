@@ -32,6 +32,6 @@ avocet run examples/m007 -- --bench
 
 Set `AVOCET_GUI_RENDERER=cpu` to benchmark the CPU Blend2D path alongside the default GPU path.
 
-## Compiler note (`avocet 0.1.1`)
+## Value-based widgets
 
-On `avocet 0.1.1`, cross-module generic functions that accept closure parameters and return recursive `ui.Node<M>` values hit `E4017`. Following the established M004/M005 pattern, the existing `pub extern fn` signatures (`ui.tabs`, `ui.list`, `ui.table`, `ui.canvas`) remain intact in `api/gui.api`, while `ui.split`, `ui.tree`, `ui.menu_bar`, `ui.context_menu`, `ui.popover`, `ui.tooltip`, `ui.dialog`, `ui.toast`, and `ui.animate` are implemented directly in place, and `ui.tab_view`, `ui.virtual_list`, `ui.virtual_table`, `ui.list_row`, and `ui.canvas_view` provide value-based implementations for consuming packages.
+This example was written for `avocet 0.1.1`, which rejected closure parameters on cross-module generic widgets with `E4017`. It therefore uses the value-based widgets (`ui.tab_view`, `ui.virtual_list`, `ui.virtual_table`, `ui.list_row`, and `ui.canvas_view`). `avocet 0.1.6` builds the callback-based widgets (`ui.tabs`, `ui.list`, `ui.table`, and `ui.canvas`) as well; see [`examples/design`](../design).

@@ -29,6 +29,7 @@
 1. **Avocet 0.1.1 네이티브 코드 생성 제약 (`E4017`)**:
    - `avocet 0.1.1`에서 함수 값(`fn(...)`)과 `Option<Struct>` / `Option<str>`이 같은 본문에서 함께 쓰일 때(예: `gui.App<S, M>`의 `theme: Theme?` / `window.min_size: Size?`, 또는 콜백 위젯의 `Node<M>`) `avocet build`가 `E4017`로 차단됩니다.
    - 따라서 `examples/design/`의 6개 `gui.App` 예제는 실제 `gui` 패키지 대상으로 전체 타입 검증(`avocet doc`)을 통과했으며, 실행 검증은 동등한 7종 워크플로우를 [`examples/m009`](../../examples/m009/)에서 네이티브 빌드·실행해 검증했습니다(`game_loop.avo`는 직접 네이티브 빌드 통과).
+   - **2026-12-27 갱신**: `avocet 0.1.6`에서 해소됐습니다. Windows 11에서 `gui.App` 예제 6개가 모두 네이티브로 빌드됩니다.
 2. **Avocet 0.1.1 `examples/m004` Cranelift 힙 레이아웃 이슈 (기존 결함)**:
    - M009 이전 커밋(`8dd50c4`)에서도 동일하게 재현되며, 네이티브 FFI 호출이 전혀 없는 순수 Avocet 중첩 위젯 트리에서도 glibc `sysmalloc`/`invalid next size`가 발생하고 `libc_malloc_debug`/`libasan` 프리로드 하에서는 통과합니다. `examples/m005`~`m009`는 모두 정상 통과합니다.
 3. **하드웨어 GPU 및 Windows 환경**:

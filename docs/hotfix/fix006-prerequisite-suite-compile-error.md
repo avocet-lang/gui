@@ -1,6 +1,6 @@
 # FIX006: 선행 조건 테스트 모음이 컴파일되지 않음
 
-- 상태: 원인 확인
+- 상태: 수정 중
 - 심각도: 낮음
 - 플랫폼: 공통
 - 발견일: 2026-12-27
@@ -32,17 +32,17 @@ error[E4029]: Async function 'run_child' is called without 'await'.
 
 ## 수정 방안
 
-`probe`와 이를 호출하는 함수, 테스트를 비동기로 바꾸고 `await`를 붙인다. `test` 블록에서 `await`를 쓸 수 있는지 먼저 확인한다(미확인).
+`probe`와 이를 호출하는 함수를 비동기로 바꾸고 `await`를 붙인다. `avocet 0.1.6`의 `test` 블록에서는 `await`를 바로 쓸 수 있다.
 
 ## 완료 확인
 
 | 상태 | 플랫폼 | 확인할 내용 | 확인 방법 |
 | :---: | :--- | :--- | :--- |
-| [ ] | Windows | P1~P7 모두 PASS | `avocet test --manifest-path tests/prerequisite/Avocet.toml` |
+| [x] | Windows | P1~P7 모두 PASS | `avocet test --manifest-path tests/prerequisite/Avocet.toml` |
 | [ ] | Linux | P1~P7 모두 PASS | `avocet test --manifest-path tests/prerequisite/Avocet.toml` |
 
 ## 해결 기록
 
 - 해결일:
-- 수정 커밋:
-- 남은 문제:
+- 수정 커밋: `eea9657`
+- 남은 문제: Linux에서 확인하지 않음

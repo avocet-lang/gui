@@ -23,6 +23,6 @@ The smoke test checks layout coordinates, scroll clipping, keyed clicks, state u
 
 ## Implementation status
 
-The example uses `gui.mount_view`, `gui.handle_view_event`, and `gui.update_view` inside `event.run`. The compiler used here rejects the function-valued `App`/`Node` path in a consuming package, so `gui.run(App)` remains a declaration. The headless test uses the same mounted view through `gui.testing`'s view functions.
+The example uses `gui.mount_view`, `gui.handle_view_event`, and `gui.update_view` inside `event.run`. For an app that runs through `gui.run`, see [`examples/design/counter.avo`](../design/counter.avo). The headless test uses the same mounted view through `gui.testing`'s view functions.
 
 The current implementation covers row, column, stack, grid, wrap, and scroll layouts, plus text, image, button, radio, progress, badge, and decoration widgets. Layout reuses text measurements by key or position. Incremental placement and drawing of only the changed subtree, editable input, and background `cmd.perform` remain open M004 work. On Windows, system theme follows the app appearance setting and updates on theme events. Linux uses an explicit dark `GTK_THEME` setting when available and otherwise falls back to light.

@@ -23,11 +23,11 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
-      - name: Check out Avocet 0.1.1 development revision
+      - name: Check out Avocet 0.1.6 development revision
         uses: actions/checkout@v6
         with:
           repository: avocet-lang/avocet
-          ref: e6a16913ea94eeec73c519d9204d3ca4d0683a9d
+          ref: 0553c14916287df5294f1193b05cd86e4f9acdb8
           path: target/avocet-compiler
           persist-credentials: false
       - name: Build Avocet
@@ -67,25 +67,5 @@ jobs:
           fi
           env -u DISPLAY WAYLAND_DISPLAY=m002-test target/m002/linux/window-events --smoke
           env -u WAYLAND_DISPLAY -u WAYLAND_SOCKET xvfb-run -a target/m002/linux/window-events --smoke
-      - name: Check package, API and README
-        shell: bash
-        run: |
-          avocet --version
-          avocet fmt --check src tests examples/design examples/window-events examples/m009
-          avocet pkg lock --check
-          avocet check
-          avocet test
-          avocet test tests/local_dependency
-          node --test tools/api-snapshot.test.mjs
-          node tools/api-snapshot.mjs --check
-          node tools/check-readme.mjs
-          node tools/check-design.mjs
-      - name: Run M005-M009 headless smoke tests and performance regression benchmarks
-        shell: bash
-        run: |
-          avocet run examples/m005 -- --smoke
-          avocet run examples/m006 -- --smoke
-          avocet run examples/m007 -- --smoke
-          avocet run examples/m008 -- --smoke
-          avocet run examples/m009 -- --smoke
-          node tools/run-benchmarks.mjs --ci
+      - name: Check package, API, examples and performance
+        run: node tools/ci.mjs --checks

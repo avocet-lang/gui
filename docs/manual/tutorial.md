@@ -54,7 +54,7 @@ let app = gui.App<Counter, Msg> {
 gui.run(app)
 ```
 
-> **Avocet 0.1.1 컴파일러 참고 (`E4017`)**: `avocet 0.1.1` 네이티브 코드 생성기는 현재 함수 값(`fn(...)`)과 `Option<Struct>`/`Option<str>` 필드가 같은 함수 본문에서 함께 쓰일 때 `E4017`을 보고합니다. 따라서 현재 컴파일러로 즉시 실행 바이너리를 빌드할 때는 `examples/m004`~`examples/m009`처럼 `gui.mount_view` / `gui.mount_multi_view` + `gui.handle_view_event` 패턴을 사용하세요. `gui.run`, `gui.testing.mount`, 콜백형 위젯(`ui.checkbox`, `ui.switch`, `ui.slider`, `ui.text_input` 등)은 `src/`에 모두 구현되어 있어 컴파일러가 해당 제약을 해제하면 코드 수정 없이 그대로 네이티브 빌드됩니다.
+`gui.run`이 이벤트 처리, 상태 갱신, 다시 그리기를 맡습니다. 이벤트를 직접 처리해야 하면 `examples/m004`~`examples/m009`처럼 `gui.mount_view`나 `gui.mount_multi_view`로 화면을 만들고 이벤트 루프를 작성합니다. 단, OS 대화상자를 여는 `cmd.request_*`는 아직 `gui.run`에서 동작하지 않습니다. [FIX011](../hotfix/fix011-dialog-requests-ignored-in-gui-run.md)
 
 ## 3. 7가지 핵심 예제 가이드
 
