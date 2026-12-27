@@ -221,14 +221,14 @@ int32_t ag_image_dimensions(const uint8_t *data, int64_t byte_count, int32_t for
 int32_t ag_image_decode_rgba(const uint8_t *data, int64_t byte_count, int32_t format,
                              int64_t width, int64_t height, uint8_t *pixels, int64_t pixel_count);
 
-/* Monitor enumeration (M8). */
+/* Monitor enumeration (M008). */
 int32_t ag_monitors_refresh(void);
 const char *ag_monitor_name(int32_t index);
 int32_t ag_monitor_info(int32_t index, float *bx, float *by, float *bw, float *bh,
                         float *wx, float *wy, float *ww, float *wh,
                         float *scale, int32_t *primary);
 
-/* Native OS dialogs (M8). */
+/* Native OS dialogs (M008). */
 #define AG_DIALOG_INFO 0
 #define AG_DIALOG_WARNING 1
 #define AG_DIALOG_ERROR 2
@@ -254,7 +254,7 @@ int32_t ag_dialog_show_message(int64_t parent_id, const char *title, const char 
 const char *ag_dialog_result(int64_t offset);
 void ag_dialog_release(void);
 
-/* Accessibility tree and platform bridge (M8: Win32 UIA / Linux AT-SPI2). */
+/* Accessibility tree and platform bridge (M008: Win32 UIA / Linux AT-SPI2). */
 #define AG_A11Y_ROLE_WINDOW 0
 #define AG_A11Y_ROLE_PANEL 1
 #define AG_A11Y_ROLE_TEXT 2

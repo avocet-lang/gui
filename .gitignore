@@ -4,13 +4,8 @@
 /commit_message.txt
 /docs/*.pdf
 /PROMPTS.md
-/target/
+target/
 /native/build/
-/tests/local_dependency/Avocet.lock
-/examples/window-events/Avocet.lock
-/examples/**/target/
-/tests/prerequisite/Avocet.lock
-/tests/prerequisite/target/
 __pycache__/
 *.log
 /build/
@@ -19,6 +14,6 @@ __pycache__/
 /dist/
 
 # Lockfiles `avocet` writes next to workspace test fixtures.
-tests/**/Avocet.lock
-examples/**/Avocet.lock
-.vscode/settings.json
+/**/Avocet.lock
+.vscode/
+.avocet/

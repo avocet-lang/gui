@@ -6,7 +6,7 @@ import { checkedAvocet, root, targetDirectory } from './avocet.mjs';
 const args = new Set(process.argv.slice(2));
 const ciMode = args.has('--ci');
 
-// Thresholds aligned with docs/milestone.md performance targets.
+// Thresholds aligned with docs/milestone/README.md performance targets.
 // Startup (<= 200 ms), idle redraws (== 0), and RSS (<= 60 MB) are enforced strictly.
 // Cranelift debug + CPU software rendering ceilings catch regressions on shared CI runners
 // until Avocet LLVM --release codegen is stabilized for gui.
@@ -76,16 +76,16 @@ assertMetric('pub extern fn in src/', externCount, 0, '', externCount === 0);
 
 const workDir = targetDirectory('bench-');
 const ext = process.platform === 'win32' ? '.exe' : '';
-const m6Exe = join(workDir, `m6_bench${ext}`);
-const m9Exe = join(workDir, `m9_bench${ext}`);
+const m006Exe = join(workDir, `m006_bench${ext}`);
+const m009Exe = join(workDir, `m009_bench${ext}`);
 
-checkedAvocet(['build', join(root, 'examples', 'm6'), '-o', m6Exe]);
-checkedAvocet(['build', join(root, 'examples', 'm9'), '-o', m9Exe]);
+checkedAvocet(['build', join(root, 'examples', 'm006'), '-o', m006Exe]);
+checkedAvocet(['build', join(root, 'examples', 'm009'), '-o', m009Exe]);
 
 // 1. README-equivalent startup & Peak RSS (CPU renderer for deterministic memory check).
-const rssOut = runBinary(m9Exe, ['--rss'], { AVOCET_GUI_RENDERER: 'cpu' });
-const rssLine = rssOut.split(/\r?\n/).find((l) => l.startsWith('m9_rss '));
-if (!rssLine) throw new Error(`Missing m9_rss output:\n${rssOut}`);
+const rssOut = runBinary(m009Exe, ['--rss'], { AVOCET_GUI_RENDERER: 'cpu' });
+const rssLine = rssOut.split(/\r?\n/).find((l) => l.startsWith('m009_rss '));
+if (!rssLine) throw new Error(`Missing m009_rss output:\n${rssOut}`);
 const rssMetrics = parseKeyValues(rssLine);
 const startupMs = Number((rssMetrics.startup_us / 1000).toFixed(2));
 assertMetric('README first frame (CPU)', startupMs, LIMITS.startupMs, ' ms', startupMs <= LIMITS.startupMs);
@@ -97,30 +97,30 @@ if (rssMetrics.rss_kb > 0) {
 }
 
 // 2. 100,000-row virtualized table scroll benchmark (60 frames).
-const m9Out = runBinary(m9Exe, ['--bench'], { AVOCET_GUI_RENDERER: 'cpu' });
-const m9Line = m9Out.split(/\r?\n/).find((l) => l.startsWith('m9_bench '));
-if (!m9Line) throw new Error(`Missing m9_bench output:\n${m9Out}`);
-const m9Metrics = parseKeyValues(m9Line);
-const tableAvgMs = Number((m9Metrics.table_100k_avg_us / 1000).toFixed(2));
-const tableMaxMs = Number((m9Metrics.table_100k_max_us / 1000).toFixed(2));
+const m009Out = runBinary(m009Exe, ['--bench'], { AVOCET_GUI_RENDERER: 'cpu' });
+const m009Line = m009Out.split(/\r?\n/).find((l) => l.startsWith('m009_bench '));
+if (!m009Line) throw new Error(`Missing m009_bench output:\n${m009Out}`);
+const m009Metrics = parseKeyValues(m009Line);
+const tableAvgMs = Number((m009Metrics.table_100k_avg_us / 1000).toFixed(2));
+const tableMaxMs = Number((m009Metrics.table_100k_max_us / 1000).toFixed(2));
 assertMetric('100k-row virtual table avg scroll frame', tableAvgMs, LIMITS.table100kAvgMs, ' ms', tableAvgMs <= LIMITS.table100kAvgMs);
-console.log(`[INFO] 100k-row virtual table max frame: ${tableMaxMs} ms (dropped >16.67ms: ${m9Metrics.table_100k_dropped}/${m9Metrics.table_100k_frames})`);
-assertMetric('Idle redraws (m9)', m9Metrics.idle_redraws, LIMITS.idleRedraws, '', m9Metrics.idle_redraws === LIMITS.idleRedraws);
+console.log(`[INFO] 100k-row virtual table max frame: ${tableMaxMs} ms (dropped >16.67ms: ${m009Metrics.table_100k_dropped}/${m009Metrics.table_100k_frames})`);
+assertMetric('Idle redraws (m009)', m009Metrics.idle_redraws, LIMITS.idleRedraws, '', m009Metrics.idle_redraws === LIMITS.idleRedraws);
 
-// 3. 1,000-node single-node change benchmark (examples/m6 --bench).
-const m6Out = runBinary(m6Exe, ['--bench'], { AVOCET_GUI_RENDERER: 'cpu' });
-const m6FirstMatch = m6Out.match(/readme_first_frame_ms:\s*([0-9.]+)/);
-const m6SingleMatch = m6Out.match(/single_node_change_avg_ms[^:]*:\s*([0-9.]+)/);
-const m6IdleMatch = m6Out.match(/idle_redraws:\s*([0-9]+)/);
-if (!m6FirstMatch || !m6SingleMatch || !m6IdleMatch) {
-    throw new Error(`Unexpected m6 --bench output:\n${m6Out}`);
+// 3. 1,000-node single-node change benchmark (examples/m006 --bench).
+const m006Out = runBinary(m006Exe, ['--bench'], { AVOCET_GUI_RENDERER: 'cpu' });
+const m006FirstMatch = m006Out.match(/readme_first_frame_ms:\s*([0-9.]+)/);
+const m006SingleMatch = m006Out.match(/single_node_change_avg_ms[^:]*:\s*([0-9.]+)/);
+const m006IdleMatch = m006Out.match(/idle_redraws:\s*([0-9]+)/);
+if (!m006FirstMatch || !m006SingleMatch || !m006IdleMatch) {
+    throw new Error(`Unexpected m006 --bench output:\n${m006Out}`);
 }
-const m6FirstMs = Number(m6FirstMatch[1]);
-const m6SingleMs = Number(m6SingleMatch[1]);
-const m6Idle = Number(m6IdleMatch[1]);
-assertMetric('M6 README first frame (CPU)', m6FirstMs, LIMITS.startupMs, ' ms', m6FirstMs <= LIMITS.startupMs);
-assertMetric('1,000-node single-change avg (Cranelift debug CPU)', m6SingleMs, LIMITS.node1000AvgMs, ' ms', m6SingleMs <= LIMITS.node1000AvgMs);
-assertMetric('Idle redraws (m6)', m6Idle, LIMITS.idleRedraws, '', m6Idle === LIMITS.idleRedraws);
+const m006FirstMs = Number(m006FirstMatch[1]);
+const m006SingleMs = Number(m006SingleMatch[1]);
+const m006Idle = Number(m006IdleMatch[1]);
+assertMetric('M006 README first frame (CPU)', m006FirstMs, LIMITS.startupMs, ' ms', m006FirstMs <= LIMITS.startupMs);
+assertMetric('1,000-node single-change avg (Cranelift debug CPU)', m006SingleMs, LIMITS.node1000AvgMs, ' ms', m006SingleMs <= LIMITS.node1000AvgMs);
+assertMetric('Idle redraws (m006)', m006Idle, LIMITS.idleRedraws, '', m006Idle === LIMITS.idleRedraws);
 
 if (failures.length > 0) {
     console.error(`\nRegression failures (${failures.length}):\n- ${failures.join('\n- ')}`);

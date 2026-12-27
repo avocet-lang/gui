@@ -54,11 +54,11 @@ let app = gui.App<Counter, Msg> {
 gui.run(app)
 ```
 
-> **Avocet 0.1.1 컴파일러 참고 (`E4017`)**: `avocet 0.1.1` 네이티브 코드 생성기는 현재 함수 값(`fn(...)`)과 `Option<Struct>`/`Option<str>` 필드가 같은 함수 본문에서 함께 쓰일 때 `E4017`을 보고합니다. 따라서 현재 컴파일러로 즉시 실행 바이너리를 빌드할 때는 `examples/m4`~`examples/m9`처럼 `gui.mount_view` / `gui.mount_multi_view` + `gui.handle_view_event` 패턴을 사용하세요. `gui.run`, `gui.testing.mount`, 콜백형 위젯(`ui.checkbox`, `ui.switch`, `ui.slider`, `ui.text_input` 등)은 `src/`에 모두 구현되어 있어 컴파일러가 해당 제약을 해제하면 코드 수정 없이 그대로 네이티브 빌드됩니다.
+> **Avocet 0.1.1 컴파일러 참고 (`E4017`)**: `avocet 0.1.1` 네이티브 코드 생성기는 현재 함수 값(`fn(...)`)과 `Option<Struct>`/`Option<str>` 필드가 같은 함수 본문에서 함께 쓰일 때 `E4017`을 보고합니다. 따라서 현재 컴파일러로 즉시 실행 바이너리를 빌드할 때는 `examples/m004`~`examples/m009`처럼 `gui.mount_view` / `gui.mount_multi_view` + `gui.handle_view_event` 패턴을 사용하세요. `gui.run`, `gui.testing.mount`, 콜백형 위젯(`ui.checkbox`, `ui.switch`, `ui.slider`, `ui.text_input` 등)은 `src/`에 모두 구현되어 있어 컴파일러가 해당 제약을 해제하면 코드 수정 없이 그대로 네이티브 빌드됩니다.
 
 ## 3. 7가지 핵심 예제 가이드
 
-M1에서 정의한 7개 설계 예제는 [`examples/design/`](../examples/design/)에 있으며, 실제 실행 가능한 통합 검증 스위트는 [`examples/m9/`](../examples/m9/)에 있습니다.
+M001에서 정의한 7개 설계 예제는 [`examples/design/`](../examples/design/)에 있으며, 실제 실행 가능한 통합 검증 스위트는 [`examples/m009/`](../examples/m009/)에 있습니다.
 
 | 예제 | 파일 | 다루는 핵심 기능 |
 | :--- | :--- | :--- |
@@ -76,11 +76,11 @@ M1에서 정의한 7개 설계 예제는 [`examples/design/`](../examples/design
 # 7개 설계 예제의 전체 타입 검사 및 네이티브 빌드 검증
 node tools/check-design.mjs
 
-# M9 통합 예제 (대화형 창)
-avocet run examples/m9
+# M009 통합 예제 (대화형 창)
+avocet run examples/m009
 
-# M8 다중 창·모달·접근성·OS 대화상자 예제
-avocet run examples/m8
+# M008 다중 창·모달·접근성·OS 대화상자 예제
+avocet run examples/m008
 ```
 
 ## 4. 창 없는 헤드리스 테스트 (`gui.testing`)
@@ -97,7 +97,7 @@ assert testing.snapshot_view<Msg>(rt, img)?
 스모크 테스트 실행:
 
 ```sh
-avocet run examples/m9 -- --smoke
+avocet run examples/m009 -- --smoke
 ```
 
 ## 5. 렌더러 선택 및 성능·접근성 확인

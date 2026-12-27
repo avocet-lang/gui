@@ -44,34 +44,34 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y libwayland-dev libxkbcommon-dev libx11-dev wayland-protocols weston xvfb xauth
-      - name: Build M2 window example
-        run: node tools/build-m2.mjs
+      - name: Build M002 window example
+        run: node tools/build-m002.mjs
       - name: Run Win32 window smoke test
         if: runner.os == 'Windows'
-        run: ./target/m2/windows/window-events.exe --smoke
+        run: ./target/m002/windows/window-events.exe --smoke
       - name: Run Wayland and X11 window smoke tests
         if: runner.os == 'Linux'
         shell: bash
         run: |
           export XDG_RUNTIME_DIR="$(mktemp -d)"
-          weston --backend=headless-backend.so --use-pixman --socket=m2-test --idle-time=0 > "$RUNNER_TEMP/m2-weston.log" 2>&1 &
+          weston --backend=headless-backend.so --use-pixman --socket=m002-test --idle-time=0 > "$RUNNER_TEMP/m002-weston.log" 2>&1 &
           compositor=$!
           trap 'kill "$compositor" 2>/dev/null || true' EXIT
           for attempt in {1..50}; do
-            [[ -S "$XDG_RUNTIME_DIR/m2-test" ]] && break
+            [[ -S "$XDG_RUNTIME_DIR/m002-test" ]] && break
             sleep 0.1
           done
-          if [[ ! -S "$XDG_RUNTIME_DIR/m2-test" ]]; then
-            cat "$RUNNER_TEMP/m2-weston.log"
+          if [[ ! -S "$XDG_RUNTIME_DIR/m002-test" ]]; then
+            cat "$RUNNER_TEMP/m002-weston.log"
             exit 1
           fi
-          env -u DISPLAY WAYLAND_DISPLAY=m2-test target/m2/linux/window-events --smoke
-          env -u WAYLAND_DISPLAY -u WAYLAND_SOCKET xvfb-run -a target/m2/linux/window-events --smoke
+          env -u DISPLAY WAYLAND_DISPLAY=m002-test target/m002/linux/window-events --smoke
+          env -u WAYLAND_DISPLAY -u WAYLAND_SOCKET xvfb-run -a target/m002/linux/window-events --smoke
       - name: Check package, API and README
         shell: bash
         run: |
           avocet --version
-          avocet fmt --check src tests examples/design examples/window-events examples/m9
+          avocet fmt --check src tests examples/design examples/window-events examples/m009
           avocet pkg lock --check
           avocet check
           avocet test
@@ -80,12 +80,12 @@ jobs:
           node tools/api-snapshot.mjs --check
           node tools/check-readme.mjs
           node tools/check-design.mjs
-      - name: Run M5-M9 headless smoke tests and performance regression benchmarks
+      - name: Run M005-M009 headless smoke tests and performance regression benchmarks
         shell: bash
         run: |
-          avocet run examples/m5 -- --smoke
-          avocet run examples/m6 -- --smoke
-          avocet run examples/m7 -- --smoke
-          avocet run examples/m8 -- --smoke
-          avocet run examples/m9 -- --smoke
+          avocet run examples/m005 -- --smoke
+          avocet run examples/m006 -- --smoke
+          avocet run examples/m007 -- --smoke
+          avocet run examples/m008 -- --smoke
+          avocet run examples/m009 -- --smoke
           node tools/run-benchmarks.mjs --ci

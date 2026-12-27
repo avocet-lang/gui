@@ -141,7 +141,7 @@ int main(void)
     check(memcmp(sample_rgba, decoded_rgba, sizeof sample_rgba) == 0, "PNG roundtrip pixels mismatch");
     free(png_bytes);
 
-    /* M6 renderer selection and CPU-vs-D3D11 pixel parity test */
+    /* M006 renderer selection and CPU-vs-D3D11 pixel parity test */
     SetEnvironmentVariableA("AVOCET_GUI_RENDERER", "cpu");
     check(strcmp(ag_renderer_name(), "cpu") == 0, "AVOCET_GUI_RENDERER=cpu did not select cpu");
     SetEnvironmentVariableA("AVOCET_GUI_RENDERER", "gpu");

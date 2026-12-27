@@ -123,7 +123,7 @@ fn smoke(id: window.WindowId) -> Result<(), error.GuiError> {
             return Err(smoke_problem("accepted an invalid window size"))
         }
     }
-    window.set_title(id, "Avocet GUI M2 · 재그리기")?
+    window.set_title(id, "Avocet GUI M002 · 재그리기")?
     window.set_size(id, resized)?
     let after = expect_frame(id, resized, false)?
     service_display(id, after)?
@@ -136,7 +136,7 @@ fn report(failure: error.GuiError) -> i32 {
 }
 
 pub fn main() -> i32 {
-    let options = window.WindowOptions { title: "Avocet GUI M2", width: 640.0, height: 360.0 }
+    let options = window.WindowOptions { title: "Avocet GUI M002", width: 640.0, height: 360.0 }
     let id = match window.open(options) {
         Ok(id) => id
         Err(failure) => {

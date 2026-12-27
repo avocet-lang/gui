@@ -2,7 +2,7 @@
 
 The native library statically links Blend2D, AsmJit, LunaSVG and PlutoVG.
 Text libraries are linked from the platform packages (Windows uses the static
-vcpkg triplet shown in the M3 build instructions). Preserve their license
+vcpkg triplet shown in the M003 build instructions). Preserve their license
 notices when redistributing the native library or applications that include it.
 
 | Component | Version | License | License text |

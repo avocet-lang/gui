@@ -2,7 +2,7 @@
 
 [Avocet](https://github.com/doosik71/avocet) 언어(`.avo`)로 작성하는 Windows·Linux용 네이티브 GUI 라이브러리입니다.
 
-> **상태: M9 안정화 (`0.0.1`).** Win32·Wayland·X11 창, GPU(D3D11/Vulkan 1.1)·CPU(Blend2D) 렌더링, 선언형 위젯, IME, 가상화 목록·표, 접근성(UIA/AT-SPI2), 다중 창·모달, OS 대화상자와 헤드리스 테스트를 제공합니다. [튜토리얼](docs/tutorial.md) · [개발 마일스톤](docs/milestone.md) · [M9 안정화 보고서](docs/reports/m9-stabilization.md)
+> **상태: M009 안정화 (`0.0.1`).** Win32·Wayland·X11 창, GPU(D3D11/Vulkan 1.1)·CPU(Blend2D) 렌더링, 선언형 위젯, IME, 가상화 목록·표, 접근성(UIA/AT-SPI2), 다중 창·모달, OS 대화상자와 헤드리스 테스트를 제공합니다. [튜토리얼](docs/tutorial.md) · [개발 마일스톤](docs/milestone/README.md) · [M009 안정화 보고서](docs/reports/m009-stabilization.md)
 
 ## 목표
 
@@ -73,13 +73,13 @@ pub fn main() -> i32 {
 
 `Continue`는 다음 이벤트에서 사용할 상태를 넘기고, `Exit`는 이벤트 루프를 끝냅니다. [RFC 0001](docs/rfcs/0001-event-run.md)
 
-[네이티브 라이브러리를 빌드한 뒤](examples/m2/README.md#실행-방법) 저장소 루트에서 같은 API를 사용하는 `solid_resize`를 실행할 수 있습니다.
+[네이티브 라이브러리를 빌드한 뒤](examples/m002/README.md#실행-방법) 저장소 루트에서 같은 API를 사용하는 `solid_resize`를 실행할 수 있습니다.
 
 ```sh
-avocet run examples/m2/solid_resize
+avocet run examples/m002/solid_resize
 ```
 
-선언형 뷰와 메시지 처리는 [실행 가능한 M4 카운터 예제](examples/m4/README.md)에서, IME·편집·클립보드·드래그 앤 드롭·포커스 이동은 [M5 입력 예제](examples/m5/README.md)에서, GPU 렌더링과 성능 벤치마크는 [M6 GPU 예제](examples/m6/README.md)와 [M6 성능 보고서](docs/reports/m6-performance.md)에서, 가상화 목록·표·탐색/오버레이 위젯·애니메이션·그림판 캔버스는 [M7 고급 위젯 예제](examples/m7/README.md)에서, 접근성 트리·다중 창·모달 창·OS 대화상자·모니터별 DPI는 [M8 통합 예제](examples/m8/README.md)에서, M1 7종 워크플로우 통합 검증과 10만 행 가상화 표 벤치마크는 [M9 안정화 예제](examples/m9/README.md)와 [튜토리얼](docs/tutorial.md)에서 확인할 수 있습니다. `gui.run`의 사용 형태는 [카운터 설계 예제](examples/design/counter.avo)에 있습니다.
+선언형 뷰와 메시지 처리는 [실행 가능한 M004 카운터 예제](examples/m004/README.md)에서, IME·편집·클립보드·드래그 앤 드롭·포커스 이동은 [M005 입력 예제](examples/m005/README.md)에서, GPU 렌더링과 성능 벤치마크는 [M006 GPU 예제](examples/m006/README.md)와 [M006 성능 보고서](docs/reports/m006-performance.md)에서, 가상화 목록·표·탐색/오버레이 위젯·애니메이션·그림판 캔버스는 [M007 고급 위젯 예제](examples/m007/README.md)에서, 접근성 트리·다중 창·모달 창·OS 대화상자·모니터별 DPI는 [M008 통합 예제](examples/m008/README.md)에서, M001 7종 워크플로우 통합 검증과 10만 행 가상화 표 벤치마크는 [M009 안정화 예제](examples/m009/README.md)와 [튜토리얼](docs/tutorial.md)에서 확인할 수 있습니다. `gui.run`의 사용 형태는 [카운터 설계 예제](examples/design/counter.avo)에 있습니다.
 
 ## 설계 원칙
 
@@ -103,7 +103,7 @@ avocet run examples/m2/solid_resize
 | 스레드 | `gui.run`과 창·그리기 함수는 메인 스레드에서 호출. `cmd.perform<M, T>`는 작업의 반환 타입 `T`를 받아 결과를 GUI 스레드에서 메시지로 변환 | `cmd.perform<Msg, str>(\|\| load(path), \|r\| Msg.Loaded(r))` |
 | 확장 가능 열거형 | `event.Event`, `event.Key`, `gui.error.ErrorKind`는 이후 버전에 변형이 추가될 수 있으므로 `match`에 `_` 갈래를 둠 | `_ => {}` |
 
-메시지 타입 인자를 항상 적는 규칙은 현재 Avocet 컴파일러가 기대 타입으로부터 제네릭 인자를 추론하지 못하기 때문입니다. 추론이 지원된 뒤에도 이 표기는 그대로 유효합니다. [선행 조건](docs/milestone.md#avocet-선행-조건)
+메시지 타입 인자를 항상 적는 규칙은 현재 Avocet 컴파일러가 기대 타입으로부터 제네릭 인자를 추론하지 못하기 때문입니다. 추론이 지원된 뒤에도 이 표기는 그대로 유효합니다. [선행 조건](docs/milestone/README.md#avocet-선행-조건)
 
 Avocet은 문장을 줄바꿈으로 구분하고, 선택 값은 `Some(value)`와 `none`으로 표현합니다. Avocet 0.1.0에서 구조체 리터럴을 인자로 받은 호출 결과를 `match`할 때는 결과를 먼저 변수에 담습니다. 애니메이션은 전환을 `ui.animate`의 위치 인자로 받습니다. 드롭 대상과 단축키는 `ui.drop_target`과 `ui.keymap`에 자식 노드를 먼저 넘깁니다. [설정 화면 예제](examples/design/settings.avo) · [파일 뷰어 예제](examples/design/file_viewer.avo) · [저수준 게임 루프](examples/design/game_loop.avo)
 
@@ -196,10 +196,10 @@ pub fn set_title(id: WindowId, title: str) -> Result<(), error.GuiError> {
 
 ## API 안정성 정책
 
-- `v0.1.0`에서 공개 API를 동결합니다. 이후 `v1.0.0`까지의 릴리스는 `extern` 선언을 구현으로 바꾸는 작업만 포함합니다.
+- 공개 API는 아직 동결되지 않았습니다. 현재 `v0.0.1`에서는 API를 계속 추가하며, `v0.1.0`에서 동결할 계획입니다.
 - `avocet doc`이 출력한 공개 시그니처를 `api/gui.api`에 저장하고, CI에서 현재 출력과 비교합니다. 기존 선언의 변경과 삭제는 실패로 처리합니다.
-- 추가는 다음 경우만 허용합니다. 새 함수와 새 타입, 기본값이 있는 구조체 필드, 확장 가능 열거형의 새 변형.
-- 설계 결함으로 시그니처를 바꿔야 할 때는 `docs/rfcs/`에 RFC를 작성하고, 새 이름의 함수를 추가한 뒤 기존 함수는 다음 주 버전까지 유지합니다.
+- 동결 이후 추가는 다음 경우만 허용합니다. 새 함수와 새 타입, 기본값이 있는 구조체 필드, 확장 가능 열거형의 새 변형.
+- 동결 이후 설계 결함으로 시그니처를 바꿔야 할 때는 `docs/rfcs/`에 RFC를 작성하고, 새 이름의 함수를 추가한 뒤 기존 함수는 다음 주 버전까지 유지합니다.
 
 ## 디렉터리 구조 (계획)
 
@@ -210,7 +210,7 @@ avocet-gui/
 ├── README.md
 ├── api/gui.api          # 공개 API 스냅숏 (avocet doc 출력)
 ├── docs/
-│   ├── milestone.md     # 마일스톤과 버전 계획
+│   ├── milestone/       # 마일스톤과 버전 계획
 │   ├── reports/         # 공개 API 검토
 │   └── rfcs/            # API 변경 제안
 ├── src/
@@ -339,7 +339,7 @@ Windows에서 `avocet build`와 `avocet run`은 MSVC 링커(`link.exe`)를 사�
 
 ```bat
 "C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Auxiliary\Build\vcvars64.bat"
-avocet run examples/m7
+avocet run examples/m007
 ```
 
 ---
@@ -381,7 +381,7 @@ cmake --build native/build/linux --config Release --target avogui
 
 #### 4. Wayland / X11 백엔드 선택
 
-Linux는 Wayland 연결을 먼저 시도하고, 필수 프로토콜을 사용할 수 없으면 X11로 연결합니다. X11 경로를 직접 검사하려면 아래처럼 환경 변수를 해제합니다. [M2의 플랫폼별 동작](docs/milestone.md#m2-창과-이벤트-v011)
+Linux는 Wayland 연결을 먼저 시도하고, 필수 프로토콜을 사용할 수 없으면 X11로 연결합니다. X11 경로를 직접 검사하려면 아래처럼 환경 변수를 해제합니다. [M002의 플랫폼별 동작](docs/milestone/m002-window-and-events.md)
 
 ```sh
 unset WAYLAND_DISPLAY WAYLAND_SOCKET
@@ -394,18 +394,18 @@ unset WAYLAND_DISPLAY WAYLAND_SOCKET
 네이티브 라이브러리 빌드가 끝나면 저장소 루트에서 예제와 도구를 실행할 수 있습니다. 사용자가 만든 Avocet 패키지는 `gui` 의존성의 `[native]` 설정을 상속하며, 창과 이벤트 API는 메인 스레드에서 호출해야 합니다.
 
 ```sh
-# 저수준 창·이벤트 예제 빌드 및 실행 (결과물: target/m2/)
-node tools/build-m2.mjs --run
+# 저수준 창·이벤트 예제 빌드 및 실행 (결과물: target/m002/)
+node tools/build-m002.mjs --run
 
 # 마일스톤 예제 실행 예시
-avocet run examples/m7
+avocet run examples/m007
 ```
 
-> Windows에서 `node tools/build-m2.mjs`를 사용하려면 `PATH`의 `cmake`가 VS 18/최신 CMake를 가리키고 `native/build/windows`가 먼저 구성되어 있어야 합니다.
+> Windows에서 `node tools/build-m002.mjs`를 사용하려면 `PATH`의 `cmake`가 VS 18/최신 CMake를 가리키고 `native/build/windows`가 먼저 구성되어 있어야 합니다.
 
 - **렌더러 강제 선택**: 환경 변수 `AVOCET_GUI_RENDERER`를 `gpu` 또는 `cpu`로 설정해 GPU(Direct3D 11 / Vulkan 1.1)와 CPU(Blend2D) 경로를 전환할 수 있습니다.
-  - PowerShell: `$env:AVOCET_GUI_RENDERER = "cpu"; avocet run examples/m7`
-  - Bash: `AVOCET_GUI_RENDERER=cpu avocet run examples/m7`
+  - PowerShell: `$env:AVOCET_GUI_RENDERER = "cpu"; avocet run examples/m007`
+  - Bash: `AVOCET_GUI_RENDERER=cpu avocet run examples/m007`
 
 ### 자주 발생하는 문제 해결
 
@@ -421,7 +421,7 @@ avocet run examples/m7
 공개 API 선언, 단위 테스트, 헤드리스 스모크 테스트, 성능 회귀를 Windows와 Linux에서 검사합니다. 저장소 루트에서 먼저 네이티브 계층을 빌드한 뒤 다음 명령을 실행합니다.
 
 ```sh
-avocet fmt --check src tests examples/design examples/window-events examples/m9
+avocet fmt --check src tests examples/design examples/window-events examples/m009
 avocet pkg lock --check
 avocet check
 avocet test
@@ -430,12 +430,12 @@ node --test tools/api-snapshot.test.mjs
 node tools/api-snapshot.mjs --check
 node tools/check-readme.mjs
 node tools/check-design.mjs
-avocet run examples/m4 -- --smoke
-avocet run examples/m5 -- --smoke
-avocet run examples/m6 -- --smoke
-avocet run examples/m7 -- --smoke
-avocet run examples/m8 -- --smoke
-avocet run examples/m9 -- --smoke
+avocet run examples/m004 -- --smoke
+avocet run examples/m005 -- --smoke
+avocet run examples/m006 -- --smoke
+avocet run examples/m007 -- --smoke
+avocet run examples/m008 -- --smoke
+avocet run examples/m009 -- --smoke
 node tools/run-benchmarks.mjs --ci
 ```
 
@@ -446,8 +446,8 @@ node tools/run-benchmarks.mjs --ci
 
 ## 문서
 
-- [마일스톤과 버전 계획](docs/milestone.md)
-- [M1 공개 API 검토](docs/reports/m1-api-review.md)
+- [마일스톤과 버전 계획](docs/milestone/README.md)
+- [M001 공개 API 검토](docs/reports/m001-api-review.md)
 - [API 변경 RFC 작성 규칙](docs/rfcs/README.md)
 - [Avocet 언어 명세](https://github.com/doosik71/avocet/blob/main/docs/spec/avocet-spec.ko.md)
 - [Avocet 제로 코스트 FFI (RFC-0004)](https://github.com/doosik71/avocet/blob/main/docs/rfcs/0004-zero-cost-ffi.md)

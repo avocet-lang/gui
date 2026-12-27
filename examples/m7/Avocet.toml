@@ -1,7 +1,0 @@
-[package]
-name = "m7_widgets_anim"
-version = "0.1.0"
-edition = "2026"
-
-[dependencies]
-gui = { path = "../.." }

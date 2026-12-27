@@ -1,6 +1,6 @@
 # Avocet 컴파일러 선행 조건 테스트
 
-[마일스톤의 Avocet 선행 조건](../../docs/milestone.md#avocet-선행-조건)을 `gui_prerequisite` 패키지에서 검사합니다. 저장소 루트에서 다음 명령으로 P1~P7을 실행합니다.
+[마일스톤의 Avocet 선행 조건](../../docs/milestone/README.md#avocet-선행-조건)을 `gui_prerequisite` 패키지에서 검사합니다. 저장소 루트에서 다음 명령으로 P1~P7을 실행합니다.
 
 ```sh
 avocet test --manifest-path tests/prerequisite/Avocet.toml
