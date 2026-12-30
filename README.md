@@ -2,7 +2,7 @@
 
 [Avocet](https://github.com/doosik71/avocet) 언어(`.avo`)로 작성하는 Windows·Linux용 네이티브 GUI 라이브러리입니다.
 
-> **상태: M009 안정화 (`0.0.1`).** Win32·Wayland·X11 창, GPU(D3D11/Vulkan 1.1)·CPU(Blend2D) 렌더링, 선언형 위젯, IME, 가상화 목록·표, 접근성(UIA/AT-SPI2), 다중 창·모달, OS 대화상자와 헤드리스 테스트를 제공합니다. [튜토리얼](docs/manual/tutorial.md) · [개발 마일스톤](docs/milestone/README.md) · [M009 안정화 보고서](docs/reports/m009-stabilization.md)
+> **상태: M009 안정화 (`0.0.2`).** Win32·Wayland·X11 창, GPU(D3D11/Vulkan 1.1)·CPU(Blend2D) 렌더링, 선언형 위젯, IME, 가상화 목록·표, 접근성(UIA/AT-SPI2), 다중 창·모달, OS 대화상자와 헤드리스 테스트를 제공합니다. [튜토리얼](docs/manual/tutorial.md) · [개발 마일스톤](docs/milestone/README.md) · [M009 안정화 보고서](docs/reports/m009-stabilization.md)
 
 ## 목표
 

@@ -187,7 +187,12 @@ pub fn transition_done(transition: Transition, elapsed: time.Duration) -> bool {
 }
 
 /// Advances a damped spring deterministically by dt using fixed substeps.
-pub fn step_spring(spring: Spring, state: SpringState, target: f32, dt: time.Duration) -> SpringState {
+pub fn step_spring(
+    spring: Spring,
+    state: SpringState,
+    target: f32,
+    dt: time.Duration,
+) -> SpringState {
     let dt_ns = dt.as_nanos()
     if dt_ns <= 0 {
         return state
@@ -244,12 +249,22 @@ pub fn lerp_point(start: geom.Point, end: geom.Point, t: f32) -> geom.Point {
 
 /// Linearly interpolates two rectangles.
 pub fn lerp_rect(start: geom.Rect, end: geom.Rect, t: f32) -> geom.Rect {
-    return geom.Rect { x: lerp(start.x, end.x, t), y: lerp(start.y, end.y, t), w: lerp(start.w, end.w, t), h: lerp(start.h, end.h, t) }
+    return geom.Rect {
+        x: lerp(start.x, end.x, t),
+        y: lerp(start.y, end.y, t),
+        w: lerp(start.w, end.w, t),
+        h: lerp(start.h, end.h, t),
+    }
 }
 
 /// Linearly interpolates two sRGB colors with channels clamped to 0..1.
 pub fn lerp_color(start: color.Color, end: color.Color, t: f32) -> color.Color {
-    return color.Color { r: clamp_unit(lerp(start.r, end.r, t)), g: clamp_unit(lerp(start.g, end.g, t)), b: clamp_unit(lerp(start.b, end.b, t)), a: clamp_unit(lerp(start.a, end.a, t)) }
+    return color.Color {
+        r: clamp_unit(lerp(start.r, end.r, t)),
+        g: clamp_unit(lerp(start.g, end.g, t)),
+        b: clamp_unit(lerp(start.b, end.b, t)),
+        a: clamp_unit(lerp(start.a, end.a, t)),
+    }
 }
 
 test "easing curves evaluate deterministically across endpoints and midpoints" {
@@ -307,8 +322,14 @@ test "damped spring converges deterministically to target" {
 }
 
 test "lerp interpolates rectangles and colors" {
-    let rect = lerp_rect(geom.Rect { x: 0.0, y: 10.0, w: 100.0, h: 40.0 }, geom.Rect { x: 20.0, y: 30.0, w: 200.0, h: 80.0 }, 0.5)
+    let rect = lerp_rect(
+        geom.Rect { x: 0.0, y: 10.0, w: 100.0, h: 40.0 },
+        geom.Rect { x: 20.0, y: 30.0, w: 200.0, h: 80.0 },
+        0.5,
+    )
     assert rect.x == 10.0 and rect.y == 20.0 and rect.w == 150.0 and rect.h == 60.0
     let tint = lerp_color(color.rgba(0.0, 0.2, 0.4, 1.0), color.rgba(1.0, 0.6, 0.8, 0.5), 0.5)
-    assert abs_f32(tint.r - 0.5) < 0.001 and abs_f32(tint.g - 0.4) < 0.001 and abs_f32(tint.a - 0.75) < 0.001
+    assert abs_f32(tint.r - 0.5) < 0.001 and abs_f32(tint.g - 0.4) < 0.001 and abs_f32(
+        tint.a - 0.75,
+    ) < 0.001
 }

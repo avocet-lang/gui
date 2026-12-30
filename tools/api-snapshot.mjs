@@ -22,6 +22,15 @@ function compilerIndex() {
     ])));
 }
 
+// Undo the line breaks that `avocet fmt` adds to long parameter lists.
+export function joinWrappedLists(signature) {
+    return signature
+        .replace(/([([])\s*\n\s*/g, '$1')
+        .replace(/,\s*\n\s*([)\]])/g, '$1')
+        .replace(/,\s*\n\s*}/g, ' }')
+        .replace(/([,{])\s*\n\s*/g, '$1 ');
+}
+
 // The doc generator omits parameter defaults on implemented functions. Read the declaration
 // from the compiler's source location so implementing an extern preserves the same snapshot.
 function functionSignature(source, symbol) {
@@ -32,7 +41,7 @@ function functionSignature(source, symbol) {
     let depth = 0;
     const tokens = /"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\/\/[^\n]*|\/\*[\s\S]*?\*\/|[()[\]{}]/g;
     for (const { 0: token, index } of item.matchAll(tokens)) {
-        if (token === '{' && depth === 0) return item.slice(0, index).trimEnd();
+        if (token === '{' && depth === 0) return joinWrappedLists(item.slice(0, index).trimEnd());
         if (token === '(' || token === '[' || token === '{') depth++;
         if (token === ')' || token === ']' || token === '}') depth--;
     }

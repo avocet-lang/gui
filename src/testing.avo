@@ -23,7 +23,10 @@ pub struct NodeInfo {
     pub enabled: bool = true
 }
 
-fn dispatch_harness<S, M>(harness: mut Harness<S, M>, initial_messages: [M]) -> Result<(), error.GuiError> {
+fn dispatch_harness<S, M>(
+    harness: mut Harness<S, M>,
+    initial_messages: [M],
+) -> Result<(), error.GuiError> {
     let mut queue = initial_messages
     let mut rounds: i64 = 0
     while queue.len > 0 and rounds < 32 {
@@ -48,7 +51,10 @@ fn dispatch_harness<S, M>(harness: mut Harness<S, M>, initial_messages: [M]) -> 
 }
 
 /// Mounts the application for CPU rendering. Missing size uses the initial window dimensions.
-pub fn mount<S, M>(app: gui.App<S, M>, size: geom.Size? = none) -> Result<Harness<S, M>, error.GuiError> {
+pub fn mount<S, M>(
+    app: gui.App<S, M>,
+    size: geom.Size? = none,
+) -> Result<Harness<S, M>, error.GuiError> {
     let view_size = size ?? geom.Size { w: app.window.width, h: app.window.height }
     let initial_state = app.state
     let view_fn = app.view
@@ -65,7 +71,10 @@ pub fn state<S, M>(harness: Harness<S, M>) -> S {
 /// Sends a primary click to a widget key. A missing or unusable key is an error.
 pub fn click<S, M>(harness: mut Harness<S, M>, key: str) -> Result<(), error.GuiError> {
     let mut rt = harness.runtime
-    let input = ui.click_key<M>(rt.frame, key) ?? return Err(error.GuiError { kind: error.ErrorKind.InvalidArgument, message: "click: no enabled widget for key '{key}'" })
+    let input = ui.click_key<M>(rt.frame, key) ?? return Err(error.GuiError {
+        kind: error.ErrorKind.InvalidArgument,
+        message: "click: no enabled widget for key '{key}'",
+    })
     let reaction = gui.activate_view<M>(rt, input)?
     harness.runtime = rt
     return dispatch_harness<S, M>(harness, reaction.messages)
@@ -82,10 +91,19 @@ pub fn type_text<S, M>(harness: mut Harness<S, M>, content: str) -> Result<(), e
 }
 
 /// Sends a key press to the focused subtree.
-pub fn press_key<S, M>(harness: mut Harness<S, M>, key: event.Key, modifiers: event.Modifiers = event.Modifiers {}) -> Result<(), error.GuiError> {
+pub fn press_key<S, M>(
+    harness: mut Harness<S, M>,
+    key: event.Key,
+    modifiers: event.Modifiers = event.Modifiers {},
+) -> Result<(), error.GuiError> {
     let mut rt = harness.runtime
     let win = window.WindowId { value: 1 }
-    let ev = event.Event.Key(event.KeyEvent { window: win, action: event.KeyAction.Down, key: key, modifiers: modifiers })
+    let ev = event.Event.Key(event.KeyEvent {
+        window: win,
+        action: event.KeyAction.Down,
+        key: key,
+        modifiers: modifiers,
+    })
     let reaction = gui.handle_app_view_event<M>(rt, win, ev)?
     harness.runtime = rt
     return dispatch_harness<S, M>(harness, reaction.messages)
@@ -102,63 +120,120 @@ pub fn render<S, M>(harness: mut Harness<S, M>) -> Result<image.Image, error.Gui
 }
 
 /// Compares a CPU render with a reference image. Tolerance bounds each normalized channel difference.
-pub fn snapshot<S, M>(harness: mut Harness<S, M>, expected: image.Image, tolerance: f32 = 0.0) -> Result<bool, error.GuiError> {
+pub fn snapshot<S, M>(
+    harness: mut Harness<S, M>,
+    expected: image.Image,
+    tolerance: f32 = 0.0,
+) -> Result<bool, error.GuiError> {
     return snapshot_view<M>(harness.runtime, expected, tolerance)
 }
 
 /// Clicks an enabled widget in a mounted declarative view without a window.
 pub fn click_view<M>(runtime: mut gui.Runtime<M>, key: str) -> Result<[M], error.GuiError> {
-    let input = ui.click_key<M>(runtime.frame, key) ?? return Err(error.GuiError { kind: error.ErrorKind.InvalidArgument, message: "click: no enabled widget for key '{key}'" })
+    let input = ui.click_key<M>(runtime.frame, key) ?? return Err(error.GuiError {
+        kind: error.ErrorKind.InvalidArgument,
+        message: "click: no enabled widget for key '{key}'",
+    })
     let reaction = gui.activate_view<M>(runtime, input)?
     return Ok(reaction.messages)
 }
 
 /// Clicks an enabled widget by key and returns the full view reaction (including table sort events).
-pub fn click_view_reaction<M>(runtime: mut gui.Runtime<M>, key: str) -> Result<gui.Reaction<M>, error.GuiError> {
-    let input = ui.click_key<M>(runtime.frame, key) ?? return Err(error.GuiError { kind: error.ErrorKind.InvalidArgument, message: "click: no enabled widget for key '{key}'" })
+pub fn click_view_reaction<M>(
+    runtime: mut gui.Runtime<M>,
+    key: str,
+) -> Result<gui.Reaction<M>, error.GuiError> {
+    let input = ui.click_key<M>(runtime.frame, key) ?? return Err(error.GuiError {
+        kind: error.ErrorKind.InvalidArgument,
+        message: "click: no enabled widget for key '{key}'",
+    })
     return gui.activate_view<M>(runtime, input)
 }
 
 /// Dispatches a pointer event to a mounted declarative view without opening a window.
-pub fn pointer_view<M>(runtime: mut gui.Runtime<M>, action: event.PointerAction, position: geom.Point, button: event.PointerButton? = none) -> Result<gui.Reaction<M>, error.GuiError> {
+pub fn pointer_view<M>(
+    runtime: mut gui.Runtime<M>,
+    action: event.PointerAction,
+    position: geom.Point,
+    button: event.PointerButton? = none,
+) -> Result<gui.Reaction<M>, error.GuiError> {
     let win = window.WindowId { value: 1 }
-    let ptr = event.PointerEvent { window: win, id: 1, device: event.PointerDevice.Mouse, action: action, position: position, button: button }
+    let ptr = event.PointerEvent {
+        window: win,
+        id: 1,
+        device: event.PointerDevice.Mouse,
+        action: action,
+        position: position,
+        button: button,
+    }
     return gui.handle_view_event<M>(runtime, win, event.Event.Pointer(ptr))
 }
 
 /// Moves the pointer to a logical position in a mounted declarative view (e.g., to trigger tooltips).
-pub fn hover_view<M>(runtime: mut gui.Runtime<M>, position: geom.Point) -> Result<gui.Reaction<M>, error.GuiError> {
+pub fn hover_view<M>(
+    runtime: mut gui.Runtime<M>,
+    position: geom.Point,
+) -> Result<gui.Reaction<M>, error.GuiError> {
     return pointer_view<M>(runtime, event.PointerAction.Move, position, none)
 }
 
 /// Sends a secondary click at a logical position to open a context menu.
-pub fn secondary_click_view<M>(runtime: mut gui.Runtime<M>, position: geom.Point) -> Result<gui.Reaction<M>, error.GuiError> {
-    return pointer_view<M>(runtime, event.PointerAction.Down, position, Some(event.PointerButton.Secondary))
+pub fn secondary_click_view<M>(
+    runtime: mut gui.Runtime<M>,
+    position: geom.Point,
+) -> Result<gui.Reaction<M>, error.GuiError> {
+    return pointer_view<M>(
+        runtime,
+        event.PointerAction.Down,
+        position,
+        Some(event.PointerButton.Secondary),
+    )
 }
 
 /// Sends a scroll wheel event at a logical position in a mounted declarative view.
-pub fn scroll_view<M>(runtime: mut gui.Runtime<M>, position: geom.Point, delta: geom.Point) -> Result<gui.Reaction<M>, error.GuiError> {
+pub fn scroll_view<M>(
+    runtime: mut gui.Runtime<M>,
+    position: geom.Point,
+    delta: geom.Point,
+) -> Result<gui.Reaction<M>, error.GuiError> {
     let win = window.WindowId { value: 1 }
     let sc = event.ScrollEvent { window: win, position: position, delta: delta }
     return gui.handle_view_event<M>(runtime, win, event.Event.Scroll(sc))
 }
 
 /// Sends a key press event to a mounted declarative view without opening a window.
-pub fn press_key_view<M>(runtime: mut gui.Runtime<M>, key: event.Key, modifiers: event.Modifiers = event.Modifiers {}) -> Result<gui.Reaction<M>, error.GuiError> {
+pub fn press_key_view<M>(
+    runtime: mut gui.Runtime<M>,
+    key: event.Key,
+    modifiers: event.Modifiers = event.Modifiers {},
+) -> Result<gui.Reaction<M>, error.GuiError> {
     let win = window.WindowId { value: 1 }
-    let ev = event.KeyEvent { window: win, action: event.KeyAction.Down, key: key, modifiers: modifiers }
+    let ev = event.KeyEvent {
+        window: win,
+        action: event.KeyAction.Down,
+        key: key,
+        modifiers: modifiers,
+    }
     return gui.handle_view_event<M>(runtime, win, event.Event.Key(ev))
 }
 
 /// Advances animations and toast timers in a mounted declarative view deterministically by dt.
-pub fn advance_view<M>(runtime: mut gui.Runtime<M>, dt: time.Duration) -> Result<gui.Reaction<M>, error.GuiError> {
+pub fn advance_view<M>(
+    runtime: mut gui.Runtime<M>,
+    dt: time.Duration,
+) -> Result<gui.Reaction<M>, error.GuiError> {
     return gui.advance_view<M>(runtime, dt)
 }
 
 /// Looks up a visible widget in a mounted declarative view.
 pub fn find_view<M>(runtime: gui.Runtime<M>, key: str) -> NodeInfo? {
     let found = ui.find_key<M>(runtime.frame, key) ?? return none
-    return Some(NodeInfo { key: key, bounds: found.bounds, label: found.label, enabled: found.enabled })
+    return Some(NodeInfo {
+        key: key,
+        bounds: found.bounds,
+        label: found.label,
+        enabled: found.enabled,
+    })
 }
 
 /// Returns the interactive scrollbar track and thumb geometry for a keyed scrollable widget.
@@ -183,16 +258,29 @@ pub fn virtual_window_id(id: i64) -> window.WindowId {
 
 /// Renders the mounted view with the same CPU draw commands used for a window.
 pub fn render_view<M>(runtime: gui.Runtime<M>) -> Result<image.Image, error.GuiError> {
-    return gfx.render_image(runtime.frame.scene, i64(runtime.size.w + 0.5), i64(runtime.size.h + 0.5))
+    return gfx.render_image(
+        runtime.frame.scene,
+        i64(runtime.size.w + 0.5),
+        i64(runtime.size.h + 0.5),
+    )
 }
 
 /// Compares the rendered view with an expected image using normalized channel tolerance.
-pub fn snapshot_view<M>(runtime: gui.Runtime<M>, expected: image.Image, tolerance: f32 = 0.0) -> Result<bool, error.GuiError> {
+pub fn snapshot_view<M>(
+    runtime: gui.Runtime<M>,
+    expected: image.Image,
+    tolerance: f32 = 0.0,
+) -> Result<bool, error.GuiError> {
     if not (tolerance >= 0.0 and tolerance <= 1.0) {
-        return Err(error.GuiError { kind: error.ErrorKind.InvalidArgument, message: "snapshot: tolerance must be in 0..1" })
+        return Err(error.GuiError {
+            kind: error.ErrorKind.InvalidArgument,
+            message: "snapshot: tolerance must be in 0..1",
+        })
     }
     let actual = render_view<M>(runtime)?
-    if image.width(actual) != image.width(expected) or image.height(actual) != image.height(expected) {
+    if image.width(actual) != image.width(
+        expected,
+    ) or image.height(actual) != image.height(expected) {
         return Ok(false)
     }
     let left = image.rgba(actual)

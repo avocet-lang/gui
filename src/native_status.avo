@@ -3,27 +3,51 @@ use c "avogui.h" as native
 
 pub fn failure(code: i32, operation: str) -> error.GuiError {
     if code == native.AG_UNSUPPORTED {
-        return error.GuiError { kind: error.ErrorKind.Unsupported, message: "{operation}: operation is unsupported by this backend" }
+        return error.GuiError {
+            kind: error.ErrorKind.Unsupported,
+            message: "{operation}: operation is unsupported by this backend",
+        }
     }
     if code == native.AG_INVALID {
-        return error.GuiError { kind: error.ErrorKind.InvalidArgument, message: "{operation}: invalid argument" }
+        return error.GuiError {
+            kind: error.ErrorKind.InvalidArgument,
+            message: "{operation}: invalid argument",
+        }
     }
     if code == native.AG_CLOSED {
-        return error.GuiError { kind: error.ErrorKind.WindowClosed, message: "{operation}: window is closed" }
+        return error.GuiError {
+            kind: error.ErrorKind.WindowClosed,
+            message: "{operation}: window is closed",
+        }
     }
     if code == native.AG_UNAVAILABLE {
-        return error.GuiError { kind: error.ErrorKind.Unavailable, message: "{operation}: display or resources unavailable" }
+        return error.GuiError {
+            kind: error.ErrorKind.Unavailable,
+            message: "{operation}: display or resources unavailable",
+        }
     }
     if code == native.AG_IO {
-        return error.GuiError { kind: error.ErrorKind.Io, message: "{operation}: file or display I/O failed" }
+        return error.GuiError {
+            kind: error.ErrorKind.Io,
+            message: "{operation}: file or display I/O failed",
+        }
     }
     if code == native.AG_RENDER {
-        return error.GuiError { kind: error.ErrorKind.Render, message: "{operation}: could not display the CPU frame" }
+        return error.GuiError {
+            kind: error.ErrorKind.Render,
+            message: "{operation}: could not display the CPU frame",
+        }
     }
     if code == native.AG_DECODE {
-        return error.GuiError { kind: error.ErrorKind.Decode, message: "{operation}: invalid or unsupported image data" }
+        return error.GuiError {
+            kind: error.ErrorKind.Decode,
+            message: "{operation}: invalid or unsupported image data",
+        }
     }
-    return error.GuiError { kind: error.ErrorKind.Other, message: "{operation}: unknown platform error" }
+    return error.GuiError {
+        kind: error.ErrorKind.Other,
+        message: "{operation}: unknown platform error",
+    }
 }
 
 pub fn checked(code: i32, operation: str) -> Result<(), error.GuiError> {

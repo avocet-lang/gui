@@ -86,18 +86,30 @@ fn reserve_native_stage() -> Result<str, str> {
 async fn build_native(stage: str) -> bool {
     let native_dir = path.join(stage, "binding/native")
     let build = path.join(native_dir, "build")
-    let copied = await probe("C-copy", "cmake", ["-E", "copy_directory", fixture("p6_manifest_link"), stage])
+    let copied = await probe(
+        "C-copy",
+        "cmake",
+        ["-E", "copy_directory", fixture("p6_manifest_link"), stage],
+    )
     if not copied {
         return false
     }
-    let configured = await probe("C-configure", "cmake", ["-S", native_dir, "-B", build, "-DCMAKE_BUILD_TYPE=Release"])
+    let configured = await probe(
+        "C-configure",
+        "cmake",
+        ["-S", native_dir, "-B", build, "-DCMAKE_BUILD_TYPE=Release"],
+    )
     return configured and await probe("C-build", "cmake", ["--build", build, "--config", "Release"])
 }
 
 async fn ffi_probe(label: str, file: str, stage: str) -> bool {
     let include_dir = path.join(stage, "binding/native/include")
     let lib_dir = path.join(stage, "binding/native/build/lib")
-    return await probe(label, compiler(), ["test", file, "-I", include_dir, "-L", lib_dir, "-l", "avocet_gui_feature_ffi"])
+    return await probe(
+        label,
+        compiler(),
+        ["test", file, "-I", include_dir, "-L", lib_dir, "-l", "avocet_gui_feature_ffi"],
+    )
 }
 
 async fn native_probes(stage: str) -> bool {
@@ -113,7 +125,11 @@ async fn native_probes(stage: str) -> bool {
     }
     let list = await ffi_probe("P7-list", fixture("src/p7_ffi_list.avo"), stage)
     let value = await ffi_probe("P7-struct", fixture("src/p7_ffi_struct_value.avo"), stage)
-    let callback = await ffi_probe("P7-callback", fixture("src/p7_ffi_retained_callback.avo"), stage)
+    let callback = await ffi_probe(
+        "P7-callback",
+        fixture("src/p7_ffi_retained_callback.avo"),
+        stage,
+    )
     return linked and list and value and callback
 }
 

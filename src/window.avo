@@ -5,7 +5,7 @@ use c "avogui.h" as native
 
 /// An opaque identity for an open window.
 pub struct WindowId {
-    value: i64
+    pub value: i64
 }
 
 /// Initial window options. Dimensions are measured in logical pixels.
@@ -54,7 +54,19 @@ pub fn open(options: WindowOptions) -> Result<WindowId, error.GuiError> {
         return Err(native_status.failure(native.AG_INVALID, "open"))
     }
     let value = ffi {
-        native.ag_add_window(options.title.as_c_str(), options.width, options.height, minimum.w, minimum.h, maximum.w, maximum.h, flag(options.resizable), flag(options.decorations), flag(options.visible), flag(options.fullscreen))
+        native.ag_add_window(
+            options.title.as_c_str(),
+            options.width,
+            options.height,
+            minimum.w,
+            minimum.h,
+            maximum.w,
+            maximum.h,
+            flag(options.resizable),
+            flag(options.decorations),
+            flag(options.visible),
+            flag(options.fullscreen),
+        )
     }
     if value < 0 {
         return Err(native_status.failure(i32(value), "open"))
@@ -63,14 +75,32 @@ pub fn open(options: WindowOptions) -> Result<WindowId, error.GuiError> {
 }
 
 /// Opens a secondary window owned by an existing parent window. When modal is true, input to the parent is blocked while open.
-pub fn open_child(parent: WindowId, options: WindowOptions, modal: bool = false) -> Result<WindowId, error.GuiError> {
+pub fn open_child(
+    parent: WindowId,
+    options: WindowOptions,
+    modal: bool = false,
+) -> Result<WindowId, error.GuiError> {
     let minimum = size_limit(options.min_size)?
     let maximum = size_limit(options.max_size)?
     if options.title.contains("\0") {
         return Err(native_status.failure(native.AG_INVALID, "open child"))
     }
     let value = ffi {
-        native.ag_add_child_window(parent.value, flag(modal), options.title.as_c_str(), options.width, options.height, minimum.w, minimum.h, maximum.w, maximum.h, flag(options.resizable), flag(options.decorations), flag(options.visible), flag(options.fullscreen))
+        native.ag_add_child_window(
+            parent.value,
+            flag(modal),
+            options.title.as_c_str(),
+            options.width,
+            options.height,
+            minimum.w,
+            minimum.h,
+            maximum.w,
+            maximum.h,
+            flag(options.resizable),
+            flag(options.decorations),
+            flag(options.visible),
+            flag(options.fullscreen),
+        )
     }
     if value < 0 {
         return Err(native_status.failure(i32(value), "open child"))
@@ -201,7 +231,19 @@ pub fn monitors() -> Result<[Monitor], error.GuiError> {
         let mut scale: f32 = 1.0
         let mut primary: i32 = 0
         native_status.checked(ffi {
-            native.ag_monitor_info(index, ffi.addr_of(bx), ffi.addr_of(by), ffi.addr_of(bw), ffi.addr_of(bh), ffi.addr_of(wx), ffi.addr_of(wy), ffi.addr_of(ww), ffi.addr_of(wh), ffi.addr_of(scale), ffi.addr_of(primary))
+            native.ag_monitor_info(
+                index,
+                ffi.addr_of(bx),
+                ffi.addr_of(by),
+                ffi.addr_of(bw),
+                ffi.addr_of(bh),
+                ffi.addr_of(wx),
+                ffi.addr_of(wy),
+                ffi.addr_of(ww),
+                ffi.addr_of(wh),
+                ffi.addr_of(scale),
+                ffi.addr_of(primary),
+            )
         }, "monitors")?
         let name = match ffi {
             native.ag_monitor_name(index)
@@ -209,7 +251,13 @@ pub fn monitors() -> Result<[Monitor], error.GuiError> {
             Some(ptr) => ffi.c_str_view(ptr).to_owned()
             none => ""
         }
-        list.push(Monitor { name: name, bounds: geom.Rect { x: bx, y: by, w: bw, h: bh }, work_area: geom.Rect { x: wx, y: wy, w: ww, h: wh }, scale: scale, primary: primary != 0 })
+        list.push(Monitor {
+            name: name,
+            bounds: geom.Rect { x: bx, y: by, w: bw, h: bh },
+            work_area: geom.Rect { x: wx, y: wy, w: ww, h: wh },
+            scale: scale,
+            primary: primary != 0,
+        })
         index += 1
     }
     return Ok(list)

@@ -44,6 +44,11 @@ pub fn value(state: State) -> str {
     return state.current.text
 }
 
+/// Returns whether the editor accepts line breaks.
+pub fn multiline(state: State) -> bool {
+    return state.multiline
+}
+
 /// Returns the caret position as a UTF-8 byte offset.
 pub fn caret(state: State) -> i64 {
     return state.current.caret
@@ -329,8 +334,16 @@ pub fn handle_key(state: mut State, input: event.KeyEvent) -> Result<bool, error
             }
             move_caret(state, next, shift)
         }
-        event.Key.ArrowUp if state.multiline => move_caret(state, vertical(text, offset, true), shift)
-        event.Key.ArrowDown if state.multiline => move_caret(state, vertical(text, offset, false), shift)
+        event.Key.ArrowUp if state.multiline => move_caret(
+            state,
+            vertical(text, offset, true),
+            shift,
+        )
+        event.Key.ArrowDown if state.multiline => move_caret(
+            state,
+            vertical(text, offset, false),
+            shift,
+        )
         event.Key.Home => move_caret(state, if control {
             0
         } else {
@@ -384,7 +397,12 @@ fn advance(text: str, font: typography.TextStyle) -> Result<f32, error.GuiError>
     return Ok(typography.measure(text, font)?.width)
 }
 
-fn viewport(text: str, offset: i64, bounds: geom.Rect, look: Appearance) -> Result<Viewport, error.GuiError> {
+fn viewport(
+    text: str,
+    offset: i64,
+    bounds: geom.Rect,
+    look: Appearance,
+) -> Result<Viewport, error.GuiError> {
     let line = text.slice(0, offset).split("\n").len - 1
     let x = advance(text.slice(line_start(text, offset), offset), look.font)?
     let y = f32(line) * look.line_height
@@ -398,11 +416,25 @@ fn viewport(text: str, offset: i64, bounds: geom.Rect, look: Appearance) -> Resu
     } else {
         0.0
     }
-    return Ok(Viewport { left: left, top: top, caret: geom.Rect { x: bounds.x + x - left, y: bounds.y + y - top, w: 2.0, h: look.line_height } })
+    return Ok(Viewport {
+        left: left,
+        top: top,
+        caret: geom.Rect {
+            x: bounds.x + x - left,
+            y: bounds.y + y - top,
+            w: 2.0,
+            h: look.line_height,
+        },
+    })
 }
 
 /// Returns the UTF-8 caret position nearest a window-local pointer position.
-pub fn hit_test(state: State, position: geom.Point, bounds: geom.Rect, look: Appearance = Appearance {}) -> Result<i64, error.GuiError> {
+pub fn hit_test(
+    state: State,
+    position: geom.Point,
+    bounds: geom.Rect,
+    look: Appearance = Appearance {},
+) -> Result<i64, error.GuiError> {
     let text = state.current.text
     let scroll = viewport(text, state.current.caret, bounds, look)?
     let row = i64((position.y - bounds.y + scroll.top) / look.line_height)
@@ -430,7 +462,13 @@ pub fn hit_test(state: State, position: geom.Point, bounds: geom.Rect, look: App
 }
 
 /// Draws text, selection, preedit, and caret. The returned rectangle positions the OS IME.
-pub fn draw(state: State, scene: mut gfx.Scene, bounds: geom.Rect, focused: bool, look: Appearance = Appearance {}) -> Result<geom.Rect, error.GuiError> {
+pub fn draw(
+    state: State,
+    scene: mut gfx.Scene,
+    bounds: geom.Rect,
+    focused: bool,
+    look: Appearance = Appearance {},
+) -> Result<geom.Rect, error.GuiError> {
     let original = state.current.text
     let selected = selection(state)
     let preview = if focused {
@@ -485,14 +523,31 @@ pub fn draw(state: State, scene: mut gfx.Scene, bounds: geom.Rect, focused: bool
                     0.0
                 }
                 if preview == "" {
-                    gfx.fill_rect(scene, geom.Rect { x: x1, y: y, w: x2 - x1 + extra, h: look.line_height }, gfx.Paint.Solid(look.selection))
+                    gfx.fill_rect(
+                        scene,
+                        geom.Rect { x: x1, y: y, w: x2 - x1 + extra, h: look.line_height },
+                        gfx.Paint.Solid(look.selection),
+                    )
                 } else {
-                    gfx.fill_rect(scene, geom.Rect { x: x1, y: y + look.line_height - 2.0, w: x2 - x1 + extra, h: 2.0 }, gfx.Paint.Solid(look.accent))
+                    gfx.fill_rect(
+                        scene,
+                        geom.Rect {
+                            x: x1,
+                            y: y + look.line_height - 2.0,
+                            w: x2 - x1 + extra,
+                            h: 2.0,
+                        },
+                        gfx.Paint.Solid(look.accent),
+                    )
                 }
             }
             if line != "" {
                 let width = advance(line, look.font)?
-                gfx.draw_text(scene, geom.Rect { x: left, y: y, w: width + 2.0, h: look.line_height }, [typography.Span { content: line, style: look.font }])
+                gfx.draw_text(
+                    scene,
+                    geom.Rect { x: left, y: y, w: width + 2.0, h: look.line_height },
+                    [typography.Span { content: line, style: look.font }],
+                )
             }
         }
         y += look.line_height
@@ -525,42 +580,90 @@ test "editor handles undo, redo, word movement, and multiline navigation" {
     assert value(field) == "hello world\n한글 테스트"
     assert caret(field) == field.current.text.len
 
-    let up = handle_key(field, event.KeyEvent { window: id, key: event.Key.ArrowUp, action: event.KeyAction.Down, modifiers: event.Modifiers {} })
+    let up = handle_key(
+        field,
+        event.KeyEvent {
+            window: id,
+            key: event.Key.ArrowUp,
+            action: event.KeyAction.Down,
+            modifiers: event.Modifiers {},
+        },
+    )
     assert match up {
         Ok(v) => v
         Err(_) => false
     }
     assert caret(field) == 6
 
-    let home = handle_key(field, event.KeyEvent { window: id, key: event.Key.Home, action: event.KeyAction.Down, modifiers: event.Modifiers {} })
+    let home = handle_key(
+        field,
+        event.KeyEvent {
+            window: id,
+            key: event.Key.Home,
+            action: event.KeyAction.Down,
+            modifiers: event.Modifiers {},
+        },
+    )
     assert match home {
         Ok(v) => v
         Err(_) => false
     }
     assert caret(field) == 0
 
-    let word_right = handle_key(field, event.KeyEvent { window: id, key: event.Key.ArrowRight, action: event.KeyAction.Down, modifiers: event.Modifiers { control: true } })
+    let word_right = handle_key(
+        field,
+        event.KeyEvent {
+            window: id,
+            key: event.Key.ArrowRight,
+            action: event.KeyAction.Down,
+            modifiers: event.Modifiers { control: true },
+        },
+    )
     assert match word_right {
         Ok(v) => v
         Err(_) => false
     }
     assert caret(field) == 6
 
-    let del_word = handle_key(field, event.KeyEvent { window: id, key: event.Key.Delete, action: event.KeyAction.Down, modifiers: event.Modifiers { control: true } })
+    let del_word = handle_key(
+        field,
+        event.KeyEvent {
+            window: id,
+            key: event.Key.Delete,
+            action: event.KeyAction.Down,
+            modifiers: event.Modifiers { control: true },
+        },
+    )
     assert match del_word {
         Ok(v) => v
         Err(_) => false
     }
     assert value(field) == "hello 한글 테스트"
 
-    let undo_key = handle_key(field, event.KeyEvent { window: id, key: event.Key.Z, action: event.KeyAction.Down, modifiers: event.Modifiers { control: true } })
+    let undo_key = handle_key(
+        field,
+        event.KeyEvent {
+            window: id,
+            key: event.Key.Z,
+            action: event.KeyAction.Down,
+            modifiers: event.Modifiers { control: true },
+        },
+    )
     assert match undo_key {
         Ok(v) => v
         Err(_) => false
     }
     assert value(field) == "hello world\n한글 테스트"
 
-    let redo_key = handle_key(field, event.KeyEvent { window: id, key: event.Key.Z, action: event.KeyAction.Down, modifiers: event.Modifiers { control: true, shift: true } })
+    let redo_key = handle_key(
+        field,
+        event.KeyEvent {
+            window: id,
+            key: event.Key.Z,
+            action: event.KeyAction.Down,
+            modifiers: event.Modifiers { control: true, shift: true },
+        },
+    )
     assert match redo_key {
         Ok(v) => v
         Err(_) => false
@@ -568,14 +671,30 @@ test "editor handles undo, redo, word movement, and multiline navigation" {
     assert value(field) == "hello 한글 테스트"
 
     undo(field)
-    let down = handle_key(field, event.KeyEvent { window: id, key: event.Key.ArrowDown, action: event.KeyAction.Down, modifiers: event.Modifiers {} })
+    let down = handle_key(
+        field,
+        event.KeyEvent {
+            window: id,
+            key: event.Key.ArrowDown,
+            action: event.KeyAction.Down,
+            modifiers: event.Modifiers {},
+        },
+    )
     assert match down {
         Ok(v) => v
         Err(_) => false
     }
     assert caret(field) == field.current.text.len
 
-    let enter = handle_key(field, event.KeyEvent { window: id, key: event.Key.Enter, action: event.KeyAction.Down, modifiers: event.Modifiers {} })
+    let enter = handle_key(
+        field,
+        event.KeyEvent {
+            window: id,
+            key: event.Key.Enter,
+            action: event.KeyAction.Down,
+            modifiers: event.Modifiers {},
+        },
+    )
     assert match enter {
         Ok(v) => v
         Err(_) => false
@@ -588,17 +707,39 @@ test "editor keeps IME preedit separate until commit or cancel" {
     let mut field = create("가나")
     move_caret(field, 3)
     apply_ime(field, event.ImeEvent.Start(id))
-    apply_ime(field, event.ImeEvent.Update(event.Composition { window: id, text: "다라", selection: Some(event.TextRange { start: 3, end: 6 }) }))
+    apply_ime(
+        field,
+        event.ImeEvent.Update(event.Composition {
+            window: id,
+            text: "다라",
+            selection: Some(event.TextRange { start: 3, end: 6 }),
+        }),
+    )
     assert preedit(field) == "다라"
     assert value(field) == "가나"
-    let blocked = handle_key(field, event.KeyEvent { window: id, key: event.Key.Backspace, action: event.KeyAction.Down, modifiers: event.Modifiers {} })
+    let blocked = handle_key(
+        field,
+        event.KeyEvent {
+            window: id,
+            key: event.Key.Backspace,
+            action: event.KeyAction.Down,
+            modifiers: event.Modifiers {},
+        },
+    )
     assert match blocked {
         Ok(v) => not v
         Err(_) => false
     }
     apply_ime(field, event.ImeEvent.Cancel(id))
     assert preedit(field) == "" and value(field) == "가나"
-    apply_ime(field, event.ImeEvent.Update(event.Composition { window: id, text: "한", selection: Some(event.TextRange { start: 3, end: 3 }) }))
+    apply_ime(
+        field,
+        event.ImeEvent.Update(event.Composition {
+            window: id,
+            text: "한",
+            selection: Some(event.TextRange { start: 3, end: 3 }),
+        }),
+    )
     apply_ime(field, event.ImeEvent.Commit(event.TextEvent { window: id, text: "한" }))
     assert preedit(field) == "" and value(field) == "가한나" and caret(field) == 6
 }

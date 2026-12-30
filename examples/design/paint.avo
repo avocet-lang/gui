@@ -50,11 +50,26 @@ fn view(state: Drawing) -> ui.Node<Msg> {
     for point in state.points {
         gfx.fill_rounded_rect(scene, geom.Rect { x: point.x, y: point.y, w: 4.0, h: 4.0 }, 2.0, ink)
     }
-    return ui.column<Msg>([ui.button<Msg>("Clear", Msg.Clear, ui.Button {}), ui.canvas<Msg>(scene, |pointer| Some(Msg.Pointer(pointer)), ui.Canvas { height: layout.Length.Fill(1.0) })], ui.Column { gap: 8.0, height: layout.Length.Fill(1.0) })
+    return ui.column<Msg>(
+        [
+            ui.button<Msg>("Clear", Msg.Clear, ui.Button {}),
+            ui.canvas<Msg>(
+                scene,
+                |pointer| Some(Msg.Pointer(pointer)),
+                ui.Canvas { height: layout.Length.Fill(1.0) },
+            ),
+        ],
+        ui.Column { gap: 8.0, height: layout.Length.Fill(1.0) },
+    )
 }
 
 pub fn main() -> i32 {
-    let app = gui.App<Drawing, Msg> { state: Drawing { points: [] }, update: update, view: view, window: window.WindowOptions { title: "Drawing" } }
+    let app = gui.App<Drawing, Msg> {
+        state: Drawing { points: [] },
+        update: update,
+        view: view,
+        window: window.WindowOptions { title: "Drawing" },
+    }
     return match gui.run<Drawing, Msg>(app) {
         Ok(_) => 0
         Err(_) => 1

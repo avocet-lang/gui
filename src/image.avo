@@ -45,14 +45,20 @@ pub fn load(path: str, options: DecodeOptions = DecodeOptions {}) -> Result<Imag
     let bytes = match std.fs.read_bytes(path) {
         Ok(bytes) => bytes
         Err(message) => {
-            return Err(error.GuiError { kind: error.ErrorKind.Io, message: "load image: {message}" })
+            return Err(error.GuiError {
+                kind: error.ErrorKind.Io,
+                message: "load image: {message}",
+            })
         }
     }
     return decode(bytes, options)
 }
 
 /// Decodes PNG, JPEG, or SVG bytes into an image. Invalid input reports Decode.
-pub fn decode(bytes: [u8], options: DecodeOptions = DecodeOptions {}) -> Result<Image, error.GuiError> {
+pub fn decode(
+    bytes: [u8],
+    options: DecodeOptions = DecodeOptions {},
+) -> Result<Image, error.GuiError> {
     let format = match options.format {
         Format.Auto => native.AG_IMAGE_AUTO
         Format.Png => native.AG_IMAGE_PNG
@@ -64,7 +70,15 @@ pub fn decode(bytes: [u8], options: DecodeOptions = DecodeOptions {}) -> Result<
     let mut decoded_width: i64 = 0
     let mut decoded_height: i64 = 0
     let info_rc = ffi {
-        native.ag_image_dimensions(bytes, i64(bytes.len), format, requested_width, requested_height, ffi.addr_of(decoded_width), ffi.addr_of(decoded_height))
+        native.ag_image_dimensions(
+            bytes,
+            i64(bytes.len),
+            format,
+            requested_width,
+            requested_height,
+            ffi.addr_of(decoded_width),
+            ffi.addr_of(decoded_height),
+        )
     }
     if info_rc < 0 {
         return Err(native_status.failure(info_rc, "decode image"))
@@ -80,7 +94,15 @@ pub fn decode(bytes: [u8], options: DecodeOptions = DecodeOptions {}) -> Result<
         index += 1
     }
     let rc = ffi {
-        native.ag_image_decode_rgba(bytes, i64(bytes.len), format, decoded_width, decoded_height, pixels, pixel_count)
+        native.ag_image_decode_rgba(
+            bytes,
+            i64(bytes.len),
+            format,
+            decoded_width,
+            decoded_height,
+            pixels,
+            pixel_count,
+        )
     }
     if rc < 0 {
         return Err(native_status.failure(rc, "decode image"))

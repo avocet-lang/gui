@@ -6,7 +6,7 @@ AVOCET GUI는 **Avocet 컴파일러**로 작성한 라이브러리(`src/`)와 **
 
 | 도구 | 최소 버전 | 용도 | 확인 명령 |
 | :--- | :--- | :--- | :--- |
-| [Avocet CLI](https://github.com/doosik71/avocet) | `0.1.6` 이상 | `.avo` 타입 검사, 테스트, AOT 빌드·실행 | `avocet --version` |
+| [Avocet CLI](https://github.com/doosik71/avocet) | `0.1.8` 이상 | `.avo` 타입 검사, 테스트, AOT 빌드·실행 | `avocet --version` |
 | Node.js | `24` 이상 | API 스냅숏, README·설계 예제 검사, 벤치마크 스크립트 | `node --version` |
 | Git | 최신 | 저장소 복제 및 CMake `FetchContent`(LunaSVG) | `git --version` |
 | CMake | `3.24` 이상 (VS 2026 사용 시 `4.x` 이상) | `native/` 공유 라이브러리(`avogui`) 빌드 | `cmake --version` |

@@ -37,7 +37,11 @@ pub fn main() -> i32 {
         }
         if running {
             let mut frame = gfx.scene()
-            gfx.fill_rect(frame, geom.Rect { x: x, y: 140.0, w: 32.0, h: 32.0 }, gfx.Paint.Solid(color.rgb(0.1, 0.4, 0.9)))
+            gfx.fill_rect(
+                frame,
+                geom.Rect { x: x, y: 140.0, w: 32.0, h: 32.0 },
+                gfx.Paint.Solid(color.rgb(0.1, 0.4, 0.9)),
+            )
             match gfx.present(id, frame) {
                 Ok(_) => {}
                 Err(e) => {

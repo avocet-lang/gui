@@ -574,7 +574,12 @@ fn decode_event(item: native.ag_event) -> Result<Event?, error.GuiError> {
     }
     let id = window.WindowId { value: item.window }
     let position = geom.Point { x: item.x, y: item.y }
-    let modifiers = Modifiers { shift: item.modifiers / native.AG_SHIFT % 2 != 0, control: item.modifiers / native.AG_CONTROL % 2 != 0, alt: item.modifiers / native.AG_ALT % 2 != 0, super: item.modifiers / native.AG_SUPER % 2 != 0 }
+    let modifiers = Modifiers {
+        shift: item.modifiers / native.AG_SHIFT % 2 != 0,
+        control: item.modifiers / native.AG_CONTROL % 2 != 0,
+        alt: item.modifiers / native.AG_ALT % 2 != 0,
+        super: item.modifiers / native.AG_SUPER % 2 != 0,
+    }
     let decoded: Event = match item.kind {
         1 => Event.Window(WindowEvent.Opened(id))
         2 => Event.Window(WindowEvent.CloseRequested(id))
@@ -582,7 +587,10 @@ fn decode_event(item: native.ag_event) -> Result<Event?, error.GuiError> {
         4 => Event.Window(WindowEvent.Focused(id))
         5 => Event.Window(WindowEvent.Unfocused(id))
         6 => Event.Window(WindowEvent.RedrawRequested(id))
-        7 => Event.Window(WindowEvent.Resized { window: id, size: geom.Size { w: item.x, h: item.y } })
+        7 => Event.Window(WindowEvent.Resized {
+            window: id,
+            size: geom.Size { w: item.x, h: item.y },
+        })
         8 => Event.Window(WindowEvent.Moved { window: id, position: position })
         9 => Event.Window(WindowEvent.ScaleChanged { window: id, scale: item.x })
         10 => {
@@ -596,10 +604,29 @@ fn decode_event(item: native.ag_event) -> Result<Event?, error.GuiError> {
             } else {
                 none
             }
-            Event.Pointer(PointerEvent { window: id, id: i64(item.raw_key), device: device, action: pointer_action(item.action), position: position, button: button(item.code), modifiers: modifiers, pressure: pressure })
+            Event.Pointer(PointerEvent {
+                window: id,
+                id: i64(item.raw_key),
+                device: device,
+                action: pointer_action(item.action),
+                position: position,
+                button: button(item.code),
+                modifiers: modifiers,
+                pressure: pressure,
+            })
         }
-        11 => Event.Scroll(ScrollEvent { window: id, position: position, delta: geom.Point { x: item.dx, y: item.dy }, modifiers: modifiers })
-        12 => Event.Key(KeyEvent { window: id, key: key(item.code, item.raw_key), action: key_action(item.action), modifiers: modifiers })
+        11 => Event.Scroll(ScrollEvent {
+            window: id,
+            position: position,
+            delta: geom.Point { x: item.dx, y: item.dy },
+            modifiers: modifiers,
+        })
+        12 => Event.Key(KeyEvent {
+            window: id,
+            key: key(item.code, item.raw_key),
+            action: key_action(item.action),
+            modifiers: modifiers,
+        })
         13 => Event.ThemeChanged
         14 => Event.TextInput(TextEvent { window: id, text: payload_text(0) ?? "" })
         15 => Event.Ime(ImeEvent.Start(id))
@@ -609,12 +636,25 @@ fn decode_event(item: native.ag_event) -> Result<Event?, error.GuiError> {
             } else {
                 none
             }
-            Event.Ime(ImeEvent.Update(Composition { window: id, text: payload_text(0) ?? "", selection: selection }))
+            Event.Ime(ImeEvent.Update(Composition {
+                window: id,
+                text: payload_text(0) ?? "",
+                selection: selection,
+            }))
         }
         17 => Event.Ime(ImeEvent.Commit(TextEvent { window: id, text: payload_text(0) ?? "" }))
         18 => Event.Ime(ImeEvent.Cancel(id))
-        19 => Event.FilesDropped(FilesDropped { window: id, position: position, paths: dropped_paths(item.code) })
-        20 => Event.Gesture(GestureEvent { window: id, position: position, scale: item.dx, rotation: item.dy })
+        19 => Event.FilesDropped(FilesDropped {
+            window: id,
+            position: position,
+            paths: dropped_paths(item.code),
+        })
+        20 => Event.Gesture(GestureEvent {
+            window: id,
+            position: position,
+            scale: item.dx,
+            rotation: item.dy,
+        })
         _ => {
             return Err(native_status.failure(native.AG_IO, "decode event"))
         }

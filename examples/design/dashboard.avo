@@ -30,19 +30,36 @@ fn update(state: Dashboard, msg: Msg) -> (Dashboard, cmd.Cmd<Msg>) {
 
 fn view(state: Dashboard) -> ui.Node<Msg> {
     let rows = state.rows
-    let columns = [ui.TableColumn { title: "Row", width: layout.Length.Pixels(100.0) }, ui.TableColumn { title: "Reading", sortable: true }]
-    return ui.table<Msg>(columns, rows.len(), |row, column| {
-        let value = if column == 0 {
-            row + 1
-        } else {
-            rows[row]
-        }
-        ui.text<Msg>("{value}", ui.Text {})
-    }, ui.Table<Msg> { sort: state.sort, on_sort: Some(ui.SortHandler<Msg> { send: |sort| Msg.Sort(sort) }), height: layout.Length.Fill(1.0) })
+    let columns = [
+        ui.TableColumn { title: "Row", width: layout.Length.Pixels(100.0) },
+        ui.TableColumn { title: "Reading", sortable: true },
+    ]
+    return ui.table<Msg>(
+        columns,
+        rows.len(),
+        |row, column| {
+            let value = if column == 0 {
+                row + 1
+            } else {
+                rows[row]
+            }
+            ui.text<Msg>("{value}", ui.Text {})
+        },
+        ui.Table<Msg> {
+            sort: state.sort,
+            on_sort: Some(ui.SortHandler<Msg> { send: |sort| Msg.Sort(sort) }),
+            height: layout.Length.Fill(1.0),
+        },
+    )
 }
 
 pub fn main() -> i32 {
-    let app = gui.App<Dashboard, Msg> { state: Dashboard { rows: [73, 18, 92, 41] }, update: update, view: view, window: window.WindowOptions { title: "Readings" } }
+    let app = gui.App<Dashboard, Msg> {
+        state: Dashboard { rows: [73, 18, 92, 41] },
+        update: update,
+        view: view,
+        window: window.WindowOptions { title: "Readings" },
+    }
     return match gui.run<Dashboard, Msg>(app) {
         Ok(_) => 0
         Err(_) => 1

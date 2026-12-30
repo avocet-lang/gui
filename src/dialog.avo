@@ -113,7 +113,10 @@ fn read_packed_paths(count: i32) -> [str] {
 }
 
 /// Chooses existing files or directories. Cancellation returns Ok(none).
-pub fn open_files(parent: window.WindowId?, options: OpenOptions = OpenOptions {}) -> Result<[str]?, error.GuiError> {
+pub fn open_files(
+    parent: window.WindowId?,
+    options: OpenOptions = OpenOptions {},
+) -> Result<[str]?, error.GuiError> {
     if options.title.contains("\0") {
         return Err(native_status.failure(native.AG_INVALID, "open files"))
     }
@@ -123,7 +126,15 @@ pub fn open_files(parent: window.WindowId?, options: OpenOptions = OpenOptions {
     }
     let packed = pack_filters(options.filters)?
     let status = ffi {
-        native.ag_dialog_open_files(parent_handle(parent), options.title.as_c_str(), dir.as_c_str(), packed.as_c_str(), i64(packed.len), flag(options.multiple), flag(options.directories))
+        native.ag_dialog_open_files(
+            parent_handle(parent),
+            options.title.as_c_str(),
+            dir.as_c_str(),
+            packed.as_c_str(),
+            i64(packed.len),
+            flag(options.multiple),
+            flag(options.directories),
+        )
     }
     defer ffi {
         native.ag_dialog_release()
@@ -138,7 +149,10 @@ pub fn open_files(parent: window.WindowId?, options: OpenOptions = OpenOptions {
 }
 
 /// Chooses a destination without writing the file. Cancellation returns Ok(none).
-pub fn save_file(parent: window.WindowId?, options: SaveOptions = SaveOptions {}) -> Result<str?, error.GuiError> {
+pub fn save_file(
+    parent: window.WindowId?,
+    options: SaveOptions = SaveOptions {},
+) -> Result<str?, error.GuiError> {
     if options.title.contains("\0") {
         return Err(native_status.failure(native.AG_INVALID, "save file"))
     }
@@ -149,7 +163,14 @@ pub fn save_file(parent: window.WindowId?, options: SaveOptions = SaveOptions {}
     }
     let packed = pack_filters(options.filters)?
     let status = ffi {
-        native.ag_dialog_save_file(parent_handle(parent), options.title.as_c_str(), dir.as_c_str(), suggested.as_c_str(), packed.as_c_str(), i64(packed.len))
+        native.ag_dialog_save_file(
+            parent_handle(parent),
+            options.title.as_c_str(),
+            dir.as_c_str(),
+            suggested.as_c_str(),
+            packed.as_c_str(),
+            i64(packed.len),
+        )
     }
     defer ffi {
         native.ag_dialog_release()
@@ -168,7 +189,10 @@ pub fn save_file(parent: window.WindowId?, options: SaveOptions = SaveOptions {}
 }
 
 /// Displays a native message dialog and returns the user's response.
-pub fn show_message(parent: window.WindowId?, options: MessageOptions = MessageOptions {}) -> Result<MessageAnswer, error.GuiError> {
+pub fn show_message(
+    parent: window.WindowId?,
+    options: MessageOptions = MessageOptions {},
+) -> Result<MessageAnswer, error.GuiError> {
     if options.title.contains("\0") or options.message.contains("\0") {
         return Err(native_status.failure(native.AG_INVALID, "show message"))
     }
@@ -184,7 +208,13 @@ pub fn show_message(parent: window.WindowId?, options: MessageOptions = MessageO
         MessageButtons.YesNo => native.AG_DIALOG_BTN_YES_NO
     }
     let status = ffi {
-        native.ag_dialog_show_message(parent_handle(parent), options.title.as_c_str(), options.message.as_c_str(), kind_code, btn_code)
+        native.ag_dialog_show_message(
+            parent_handle(parent),
+            options.title.as_c_str(),
+            options.message.as_c_str(),
+            kind_code,
+            btn_code,
+        )
     }
     if status < 0 {
         return Err(native_status.failure(status, "show message"))

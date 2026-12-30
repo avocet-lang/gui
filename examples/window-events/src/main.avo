@@ -43,7 +43,9 @@ fn interactive(id: window.WindowId) -> Result<(), error.GuiError> {
                     _ => {}
                 }
             }
-            Some(event.Event.Pointer(pointer)) => println("Pointer {pointer.position.x}, {pointer.position.y}")
+            Some(event.Event.Pointer(pointer)) => println(
+                "Pointer {pointer.position.x}, {pointer.position.y}",
+            )
             Some(event.Event.Scroll(scroll)) => println("Scroll {scroll.delta.x}, {scroll.delta.y}")
             _ => {}
         }
@@ -55,7 +57,11 @@ fn smoke_problem(message: str) -> error.GuiError {
     return error.GuiError { kind: error.ErrorKind.Other, message: message }
 }
 
-fn expect_frame(id: window.WindowId, want: geom.Size, opening: bool) -> Result<geom.Size, error.GuiError> {
+fn expect_frame(
+    id: window.WindowId,
+    want: geom.Size,
+    opening: bool,
+) -> Result<geom.Size, error.GuiError> {
     let mut opened = not opening
     let mut resized = false
     let mut actual = want

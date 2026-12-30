@@ -23,11 +23,11 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
-      - name: Check out Avocet 0.1.6 development revision
+      - name: Check out Avocet 0.1.8 development revision
         uses: actions/checkout@v6
         with:
           repository: avocet-lang/avocet
-          ref: 0553c14916287df5294f1193b05cd86e4f9acdb8
+          ref: 25d8f3ed68ad9d7d91064571da748622d0f624b6
           path: target/avocet-compiler
           persist-credentials: false
       - name: Build Avocet

@@ -105,12 +105,22 @@ pub fn scaling(x: f32, y: f32) -> Transform {
 
 /// Combines transforms in application order, applying first before second.
 pub fn then(first: Transform, second: Transform) -> Transform {
-    return Transform { xx: second.xx * first.xx + second.xy * first.yx, xy: second.xx * first.xy + second.xy * first.yy, yx: second.yx * first.xx + second.yy * first.yx, yy: second.yx * first.xy + second.yy * first.yy, dx: second.xx * first.dx + second.xy * first.dy + second.dx, dy: second.yx * first.dx + second.yy * first.dy + second.dy }
+    return Transform {
+        xx: second.xx * first.xx + second.xy * first.yx,
+        xy: second.xx * first.xy + second.xy * first.yy,
+        yx: second.yx * first.xx + second.yy * first.yx,
+        yy: second.yx * first.xy + second.yy * first.yy,
+        dx: second.xx * first.dx + second.xy * first.dy + second.dx,
+        dy: second.yx * first.dx + second.yy * first.dy + second.dy,
+    }
 }
 
 /// Applies an affine map to a position in logical pixels.
 pub fn transform_point(transform: Transform, point: Point) -> Point {
-    return Point { x: transform.xx * point.x + transform.xy * point.y + transform.dx, y: transform.yx * point.x + transform.yy * point.y + transform.dy }
+    return Point {
+        x: transform.xx * point.x + transform.xy * point.y + transform.dx,
+        y: transform.yx * point.x + transform.yy * point.y + transform.dy,
+    }
 }
 
 test "rectangle containment and positive-area intersection" {
@@ -141,6 +151,9 @@ test "uniform insets shrink and clamp collapsed extents" {
 }
 
 test "affine transforms compose in application order" {
-    let point = transform_point(then(translation(4.0, 5.0), scaling(2.0, 3.0)), Point { x: 1.0, y: 2.0 })
+    let point = transform_point(
+        then(translation(4.0, 5.0), scaling(2.0, 3.0)),
+        Point { x: 1.0, y: 2.0 },
+    )
     assert point.x == 10.0 and point.y == 21.0
 }

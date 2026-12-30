@@ -41,14 +41,39 @@ fn update(state: Settings, msg: Msg) -> (Settings, cmd.Cmd<Msg>) {
 }
 
 fn view(state: Settings) -> ui.Node<Msg> {
-    let controls = ui.column<Msg>([ui.switch<Msg>("Audio", state.enabled, |value| Msg.Toggle(value), ui.Switch {}), ui.slider<Msg>(state.volume, |value| Msg.Volume(value), ui.Slider { visible: state.enabled, label: Some("Volume") }), ui.select<Msg>(["System", "Light", "Dark"], Some(state.theme), |index| Msg.Theme(index), ui.Select { label: Some("Appearance") })], ui.Column { gap: 12.0 })
+    let controls = ui.column<Msg>(
+        [
+            ui.switch<Msg>("Audio", state.enabled, |value| Msg.Toggle(value), ui.Switch {}),
+            ui.slider<Msg>(
+                state.volume,
+                |value| Msg.Volume(value),
+                ui.Slider { visible: state.enabled, label: Some("Volume") },
+            ),
+            ui.select<Msg>(
+                ["System", "Light", "Dark"],
+                Some(state.theme),
+                |index| Msg.Theme(index),
+                ui.Select { label: Some("Appearance") },
+            ),
+        ],
+        ui.Column { gap: 12.0 },
+    )
     let card = ui.card<Msg>(controls, ui.Card { padding: geom.uniform_insets(16.0) })
     let transition = anim.Motion.Timed(anim.Transition { duration: std.time.ms(120) })
-    return ui.animate<Msg>(card, transition, ui.Animate { key: Some("settings"), property: ui.AnimatedProperty.Bounds })
+    return ui.animate<Msg>(
+        card,
+        transition,
+        ui.Animate { key: Some("settings"), property: ui.AnimatedProperty.Bounds },
+    )
 }
 
 pub fn main() -> i32 {
-    let app = gui.App<Settings, Msg> { state: Settings {}, update: update, view: view, window: window.WindowOptions { title: "Settings" } }
+    let app = gui.App<Settings, Msg> {
+        state: Settings {},
+        update: update,
+        view: view,
+        window: window.WindowOptions { title: "Settings" },
+    }
     return match gui.run<Settings, Msg>(app) {
         Ok(_) => 0
         Err(_) => 1

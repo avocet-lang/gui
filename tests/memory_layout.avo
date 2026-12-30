@@ -110,14 +110,46 @@ fn run_mlir_check() -> Result<(), str> {
     }
     let mlir = bytes_to_text(stage, "stdout.mlir", output.stdout)?
 
-    let s_two_i8 = find_line_matching(mlir, "avocet.alloc_struct", "ty = \"StructTwoI8\"") ?? return Err("missing StructTwoI8 in MLIR")
-    let s_i8_i16 = find_line_matching(mlir, "avocet.alloc_struct", "ty = \"StructI8ThenI16\"") ?? return Err("missing StructI8ThenI16 in MLIR")
-    let s_i16_i8 = find_line_matching(mlir, "avocet.alloc_struct", "ty = \"StructI16ThenI8\"") ?? return Err("missing StructI16ThenI8 in MLIR")
-    let s_i8_i8_i16 = find_line_matching(mlir, "avocet.alloc_struct", "ty = \"StructI8I8I16\"") ?? return Err("missing StructI8I8I16 in MLIR")
-    let s_all_ints = find_line_matching(mlir, "avocet.alloc_struct", "ty = \"StructAllInts\"") ?? return Err("missing StructAllInts in MLIR")
-    let l_i8 = find_line_matching(mlir, "avocet.alloc_list", "tensor<?xi8>") ?? return Err("missing [i8] in MLIR")
-    let l_i16 = find_line_matching(mlir, "avocet.alloc_list", "tensor<?xi16>") ?? return Err("missing [i16] in MLIR")
-    let l_struct = find_line_matching(mlir, "avocet.alloc_list", "(!avocet.obj) -> !avocet.list") ?? return Err("missing [StructTwoI8] in MLIR")
+    let s_two_i8 = find_line_matching(
+        mlir,
+        "avocet.alloc_struct",
+        "ty = \"StructTwoI8\"",
+    ) ?? return Err("missing StructTwoI8 in MLIR")
+    let s_i8_i16 = find_line_matching(
+        mlir,
+        "avocet.alloc_struct",
+        "ty = \"StructI8ThenI16\"",
+    ) ?? return Err("missing StructI8ThenI16 in MLIR")
+    let s_i16_i8 = find_line_matching(
+        mlir,
+        "avocet.alloc_struct",
+        "ty = \"StructI16ThenI8\"",
+    ) ?? return Err("missing StructI16ThenI8 in MLIR")
+    let s_i8_i8_i16 = find_line_matching(
+        mlir,
+        "avocet.alloc_struct",
+        "ty = \"StructI8I8I16\"",
+    ) ?? return Err("missing StructI8I8I16 in MLIR")
+    let s_all_ints = find_line_matching(
+        mlir,
+        "avocet.alloc_struct",
+        "ty = \"StructAllInts\"",
+    ) ?? return Err("missing StructAllInts in MLIR")
+    let l_i8 = find_line_matching(
+        mlir,
+        "avocet.alloc_list",
+        "tensor<?xi8>",
+    ) ?? return Err("missing [i8] in MLIR")
+    let l_i16 = find_line_matching(
+        mlir,
+        "avocet.alloc_list",
+        "tensor<?xi16>",
+    ) ?? return Err("missing [i16] in MLIR")
+    let l_struct = find_line_matching(
+        mlir,
+        "avocet.alloc_list",
+        "(!avocet.obj) -> !avocet.list",
+    ) ?? return Err("missing [StructTwoI8] in MLIR")
 
     println("[MLIR layout]")
     println("  StructTwoI8    : {s_two_i8}")
@@ -129,9 +161,15 @@ fn run_mlir_check() -> Result<(), str> {
     println("  [i16]          : {l_i16}")
     println("  [StructTwoI8]  : {l_struct}")
 
-    assert s_two_i8.contains("size = 2 : i64, align = 1 : i64, field_offset_0 = 0 : i64, field_offset_1 = 1 : i64")
-    assert s_i8_i16.contains("size = 4 : i64, align = 2 : i64, field_offset_0 = 0 : i64, field_offset_1 = 2 : i64")
-    assert s_i16_i8.contains("size = 4 : i64, align = 2 : i64, field_offset_0 = 0 : i64, field_offset_1 = 2 : i64")
+    assert s_two_i8.contains(
+        "size = 2 : i64, align = 1 : i64, field_offset_0 = 0 : i64, field_offset_1 = 1 : i64",
+    )
+    assert s_i8_i16.contains(
+        "size = 4 : i64, align = 2 : i64, field_offset_0 = 0 : i64, field_offset_1 = 2 : i64",
+    )
+    assert s_i16_i8.contains(
+        "size = 4 : i64, align = 2 : i64, field_offset_0 = 0 : i64, field_offset_1 = 2 : i64",
+    )
     assert s_i8_i8_i16.contains("size = 4 : i64, align = 2 : i64, field_offset_0 = 0 : i64, field_offset_1 = 1 : i64, field_offset_2 = 2 : i64")
     assert s_all_ints.contains("size = 16 : i64, align = 8 : i64, field_offset_0 = 0 : i64, field_offset_1 = 2 : i64, field_offset_2 = 4 : i64, field_offset_3 = 8 : i64")
     assert l_i8.contains("stride = 1 : i64, elem_size = 1 : i64, elem_align = 1 : i64")

@@ -229,13 +229,28 @@ fn set_fill(id: window.WindowId, paint: Paint) -> Result<(), error.GuiError> {
         Paint.Gradient(color.Gradient.Linear { start: start, end: end, stops: stops }) => {
             let values = fill_data(stops)
             return native_status.checked(ffi {
-                native.ag_renderer_set_linear_fill(id.value, start.x, start.y, end.x, end.y, values, i64(stops.len))
+                native.ag_renderer_set_linear_fill(
+                    id.value,
+                    start.x,
+                    start.y,
+                    end.x,
+                    end.y,
+                    values,
+                    i64(stops.len),
+                )
             }, "set linear gradient")
         }
         Paint.Gradient(color.Gradient.Radial { center: center, radius: radius, stops: stops }) => {
             let values = fill_data(stops)
             return native_status.checked(ffi {
-                native.ag_renderer_set_radial_fill(id.value, center.x, center.y, radius, values, i64(stops.len))
+                native.ag_renderer_set_radial_fill(
+                    id.value,
+                    center.x,
+                    center.y,
+                    radius,
+                    values,
+                    i64(stops.len),
+                )
             }, "set radial gradient")
         }
     }
@@ -313,7 +328,14 @@ fn present_command(id: window.WindowId, command: DrawCommand) -> Result<(), erro
         DrawCommand.FillRoundedRect { rect: rect, radius: radius, paint: paint } => {
             set_fill(id, paint)?
             return native_status.checked(ffi {
-                native.ag_renderer_fill_rounded_rect(id.value, rect.x, rect.y, rect.w, rect.h, radius)
+                native.ag_renderer_fill_rounded_rect(
+                    id.value,
+                    rect.x,
+                    rect.y,
+                    rect.w,
+                    rect.h,
+                    radius,
+                )
             }, "fill rounded rectangle")
         }
         DrawCommand.FillPath { path: path, paint: paint } => {
@@ -324,7 +346,14 @@ fn present_command(id: window.WindowId, command: DrawCommand) -> Result<(), erro
                 FillRule.EvenOdd => 1
             }
             return native_status.checked(ffi {
-                native.ag_renderer_fill_path(id.value, verbs, i64(verbs.len), coords, i64(coords.len), i32(rule))
+                native.ag_renderer_fill_path(
+                    id.value,
+                    verbs,
+                    i64(verbs.len),
+                    coords,
+                    i64(coords.len),
+                    i32(rule),
+                )
             }, "fill path")
         }
         DrawCommand.StrokePath { path: path, paint: paint, stroke: stroke } => {
@@ -345,7 +374,20 @@ fn present_command(id: window.WindowId, command: DrawCommand) -> Result<(), erro
             }
             let dashes = stroke.dashes ?? []
             return native_status.checked(ffi {
-                native.ag_renderer_stroke_path(id.value, verbs, i64(verbs.len), coords, i64(coords.len), stroke.width, i32(cap), i32(join), stroke.miter_limit, dashes, i64(dashes.len), stroke.dash_offset)
+                native.ag_renderer_stroke_path(
+                    id.value,
+                    verbs,
+                    i64(verbs.len),
+                    coords,
+                    i64(coords.len),
+                    stroke.width,
+                    i32(cap),
+                    i32(join),
+                    stroke.miter_limit,
+                    dashes,
+                    i64(dashes.len),
+                    stroke.dash_offset,
+                )
             }, "stroke path")
         }
         DrawCommand.PushClip(rect) => {
@@ -360,7 +402,15 @@ fn present_command(id: window.WindowId, command: DrawCommand) -> Result<(), erro
         }
         DrawCommand.PushTransform(transform) => {
             return native_status.checked(ffi {
-                native.ag_renderer_push_transform(id.value, transform.xx, transform.xy, transform.yx, transform.yy, transform.dx, transform.dy)
+                native.ag_renderer_push_transform(
+                    id.value,
+                    transform.xx,
+                    transform.xy,
+                    transform.yx,
+                    transform.yy,
+                    transform.dx,
+                    transform.dy,
+                )
             }, "push transform")
         }
         DrawCommand.PopTransform => {
@@ -381,19 +431,67 @@ fn present_command(id: window.WindowId, command: DrawCommand) -> Result<(), erro
         DrawCommand.Shadow { path: path, shadow: shadow } => {
             let (verbs, coords) = path_data(path)
             return native_status.checked(ffi {
-                native.ag_renderer_draw_shadow(id.value, verbs, i64(verbs.len), coords, i64(coords.len), shadow.offset.x, shadow.offset.y, shadow.blur, shadow.spread, shadow.color.r, shadow.color.g, shadow.color.b, shadow.color.a)
+                native.ag_renderer_draw_shadow(
+                    id.value,
+                    verbs,
+                    i64(verbs.len),
+                    coords,
+                    i64(coords.len),
+                    shadow.offset.x,
+                    shadow.offset.y,
+                    shadow.blur,
+                    shadow.spread,
+                    shadow.color.r,
+                    shadow.color.g,
+                    shadow.color.b,
+                    shadow.color.a,
+                )
             }, "draw shadow")
         }
         DrawCommand.Text { bounds: bounds, spans: spans } => {
-            let (content, lengths, families, family_lengths, font_ids, attributes, values) = text_data(spans)
+            let (
+                content,
+                lengths,
+                families,
+                family_lengths,
+                font_ids,
+                attributes,
+                values,
+            ) = text_data(spans)
             return native_status.checked(ffi {
-                native.ag_renderer_draw_text(id.value, bounds.x, bounds.y, bounds.w, bounds.h, content.as_c_str(), content.len, lengths, families.as_c_str(), families.len, family_lengths, font_ids, attributes, values, i64(spans.len))
+                native.ag_renderer_draw_text(
+                    id.value,
+                    bounds.x,
+                    bounds.y,
+                    bounds.w,
+                    bounds.h,
+                    content.as_c_str(),
+                    content.len,
+                    lengths,
+                    families.as_c_str(),
+                    families.len,
+                    family_lengths,
+                    font_ids,
+                    attributes,
+                    values,
+                    i64(spans.len),
+                )
             }, "draw text")
         }
         DrawCommand.Image { image: bitmap, destination: destination } => {
             let pixels = image.rgba(bitmap)
             return native_status.checked(ffi {
-                native.ag_renderer_draw_image(id.value, image.width(bitmap), image.height(bitmap), pixels, i64(pixels.len), destination.x, destination.y, destination.w, destination.h)
+                native.ag_renderer_draw_image(
+                    id.value,
+                    image.width(bitmap),
+                    image.height(bitmap),
+                    pixels,
+                    i64(pixels.len),
+                    destination.x,
+                    destination.y,
+                    destination.w,
+                    destination.h,
+                )
             }, "draw image")
         }
     }
@@ -426,7 +524,11 @@ fn submit_commands(id: window.WindowId, commands: [DrawCommand]) -> Result<(), e
                 batch.push(value.b)
                 batch.push(value.a)
             }
-            DrawCommand.FillRoundedRect { rect: rect, radius: radius, paint: Paint.Solid(value) } => {
+            DrawCommand.FillRoundedRect {
+                rect: rect,
+                radius: radius,
+                paint: Paint.Solid(value),
+            } => {
                 batch.push(rect.x)
                 batch.push(rect.y)
                 batch.push(rect.w)

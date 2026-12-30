@@ -74,19 +74,28 @@ pub fn set_theme_mode<M>(mode: style.ThemeMode) -> Cmd<M> {
 }
 
 /// Opens the OS file picker and maps the paths, cancellation, or failure to a message.
-pub fn open_files<M>(options: dialog.OpenOptions, on_result: fn(Result<[str]?, error.GuiError>) -> M) -> Cmd<M> {
+pub fn open_files<M>(
+    options: dialog.OpenOptions,
+    on_result: fn(Result<[str]?, error.GuiError>) -> M,
+) -> Cmd<M> {
     let message = on_result(dialog.open_files(none, options))
     return Cmd<M> { effects: [Effect.NextFrame(message)] }
 }
 
 /// Opens the OS save picker and maps the path, cancellation, or failure to a message.
-pub fn save_file<M>(options: dialog.SaveOptions, on_result: fn(Result<str?, error.GuiError>) -> M) -> Cmd<M> {
+pub fn save_file<M>(
+    options: dialog.SaveOptions,
+    on_result: fn(Result<str?, error.GuiError>) -> M,
+) -> Cmd<M> {
     let message = on_result(dialog.save_file(none, options))
     return Cmd<M> { effects: [Effect.NextFrame(message)] }
 }
 
 /// Shows a native message dialog and maps the response or failure to a message.
-pub fn show_message<M>(options: dialog.MessageOptions, on_result: fn(Result<dialog.MessageAnswer, error.GuiError>) -> M) -> Cmd<M> {
+pub fn show_message<M>(
+    options: dialog.MessageOptions,
+    on_result: fn(Result<dialog.MessageAnswer, error.GuiError>) -> M,
+) -> Cmd<M> {
     let message = on_result(dialog.show_message(none, options))
     return Cmd<M> { effects: [Effect.NextFrame(message)] }
 }
@@ -97,16 +106,25 @@ pub fn close_window<M>(id: window.WindowId) -> Cmd<M> {
 }
 
 /// Schedules an OS open-file dialog tagged with a key; the result is returned via the view runtime.
-pub fn request_open_files<M>(key: str, options: dialog.OpenOptions = dialog.OpenOptions {}) -> Cmd<M> {
+pub fn request_open_files<M>(
+    key: str,
+    options: dialog.OpenOptions = dialog.OpenOptions {},
+) -> Cmd<M> {
     return Cmd<M> { effects: [Effect.OpenFiles(key, options)] }
 }
 
 /// Schedules an OS save-file dialog tagged with a key; the result is returned via the view runtime.
-pub fn request_save_file<M>(key: str, options: dialog.SaveOptions = dialog.SaveOptions {}) -> Cmd<M> {
+pub fn request_save_file<M>(
+    key: str,
+    options: dialog.SaveOptions = dialog.SaveOptions {},
+) -> Cmd<M> {
     return Cmd<M> { effects: [Effect.SaveFile(key, options)] }
 }
 
 /// Schedules an OS message dialog tagged with a key; the result is returned via the view runtime.
-pub fn request_show_message<M>(key: str, options: dialog.MessageOptions = dialog.MessageOptions {}) -> Cmd<M> {
+pub fn request_show_message<M>(
+    key: str,
+    options: dialog.MessageOptions = dialog.MessageOptions {},
+) -> Cmd<M> {
     return Cmd<M> { effects: [Effect.ShowMessage(key, options)] }
 }

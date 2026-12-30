@@ -1,6 +1,6 @@
 [package]
 name = "gui"
-version = "0.0.1"
+version = "0.0.2"
 edition = "2026"
 entry = "src/lib.avo"
 exports = ["anim", "clipboard", "cmd", "color", "dialog", "editor", "error", "event", "geom", "gfx", "image", "layout", "style", "testing", "text", "ui", "window"]

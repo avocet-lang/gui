@@ -5,7 +5,7 @@ use c "avogui.h" as native
 
 /// An opaque font value used by the text shaper.
 pub struct Font {
-    identity: i64
+    pub identity: i64
 }
 
 /// Requested visual weight of a font face.
@@ -68,13 +68,25 @@ pub fn load_font(path: str) -> Result<Font, error.GuiError> {
 }
 
 /// Shapes and measures plain text. Missing max_width permits unbounded layout.
-pub fn measure(content: str, style: TextStyle = TextStyle {}, max_width: f32? = none) -> Result<Metrics, error.GuiError> {
+pub fn measure(
+    content: str,
+    style: TextStyle = TextStyle {},
+    max_width: f32? = none,
+) -> Result<Metrics, error.GuiError> {
     return measure_spans([Span { content: content, style: style }], max_width)
 }
 
 /// Shapes and measures styled fragments within the optional logical width.
 pub fn measure_spans(spans: [Span], max_width: f32? = none) -> Result<Metrics, error.GuiError> {
-    let (content, lengths, families, family_lengths, font_ids, attributes, values) = encode_spans(spans)
+    let (
+        content,
+        lengths,
+        families,
+        family_lengths,
+        font_ids,
+        attributes,
+        values,
+    ) = encode_spans(spans)
     let limit = max_width ?? 0.0
     let has_limit: i32 = match max_width {
         Some(_) => 1
@@ -85,7 +97,24 @@ pub fn measure_spans(spans: [Span], max_width: f32? = none) -> Result<Metrics, e
     let mut baseline: f32 = 0.0
     let mut lines: i64 = 0
     let rc = ffi {
-        native.ag_text_measure_spans(content.as_c_str(), content.len, lengths, families.as_c_str(), families.len, family_lengths, font_ids, attributes, values, i64(spans.len), limit, has_limit, ffi.addr_of(width), ffi.addr_of(height), ffi.addr_of(baseline), ffi.addr_of(lines))
+        native.ag_text_measure_spans(
+            content.as_c_str(),
+            content.len,
+            lengths,
+            families.as_c_str(),
+            families.len,
+            family_lengths,
+            font_ids,
+            attributes,
+            values,
+            i64(spans.len),
+            limit,
+            has_limit,
+            ffi.addr_of(width),
+            ffi.addr_of(height),
+            ffi.addr_of(baseline),
+            ffi.addr_of(lines),
+        )
     }
     if rc < 0 {
         return Err(native_status.failure(rc, "measure text"))
